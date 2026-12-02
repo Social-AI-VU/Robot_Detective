@@ -91,7 +91,7 @@ def robot_runner_settings(episode: int) -> dict:
     files = re.findall(r'"(Episode_\w+?\.json)"', src)
     default = re.search(r'EPISODE_VERSION = os\.getenv\("EPISODE_VERSION", "(\w+)"\)', src)
     version = os.getenv("EPISODE_VERSION", default.group(1) if default else "kort").strip().lower()
-    suffix = {"vol": "_all_dialogs.json", "kort": "_all_dialogs_kort.json", "3": "_all_dialogs_3.json", "4": "_all_dialogs_4.json"}[version]
+    suffix = {"vol": "_all_dialogs.json", "kort": "_all_dialogs_kort.json", "3": "_all_dialogs_3.json", "4": "_all_dialogs_4.json", "demo": "_demo_all_dialogs.json"}[version]
     # Episode 0 has one version only. English (EPISODE_LANGUAGE=en): the runner names the _en file too.
     dialog_file = next((f for f in files if f.endswith(suffix)), next(f for f in files if not f.endswith("_en.json")))
     if ENGLISH:
@@ -184,6 +184,8 @@ def main() -> None:
     fill_missing_character_definitions(all_dialogs)
     by_id = {d["id"]: d for d in all_dialogs}
     agenda = [s for s in settings["agenda"] if s in by_id]
+    if not agenda:  # e.g. the session 0 demo: its own scenes, in order
+        agenda = [d["id"] for d in all_dialogs]
     with tempfile.NamedTemporaryFile(mode="w", suffix=f"_episode{args.episode}_laptop.json", delete=False,
                                      encoding="utf-8") as temp_file:
         json.dump([by_id[s] for s in agenda], temp_file, ensure_ascii=False, indent=2)

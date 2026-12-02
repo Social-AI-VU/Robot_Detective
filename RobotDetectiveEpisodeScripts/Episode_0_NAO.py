@@ -59,7 +59,11 @@ DOCS_DIR = BASE_DIR / "Detective_Data"
 # (index episode_0_robin_docs_en) and English speech recognition.
 ENGLISH = os.getenv("EPISODE_LANGUAGE", "nl").strip().lower().startswith("en")
 LANGUAGE = "en" if ENGLISH else "nl"
+# EPISODE_VERSION=demo (launcher: episode 0 -> D): the session 0 demo, about 40 minutes, Dutch only
+# (utils/make_session0_demo.py). It runs all its scenes in order.
+DEMO = os.getenv("EPISODE_VERSION", "").strip().lower() == "demo"
 DIALOG_CONFIG_PATH = REPO_ROOT / "RobotDetective_Narrative_Jsons" / (
+    "Episode_0_demo_all_dialogs.json" if DEMO else
     "Episode_0_all_dialogs_en.json" if ENGLISH else "Episode_0_all_dialogs.json")
 GOOGLE_KEYFILE_PATH = REPO_ROOT / "conf" / "google" / "google-key.json"
 ENV_FILE_PATH = REPO_ROOT / "conf" / ".env"
@@ -229,6 +233,10 @@ if __name__ == "__main__":
         "Ep0_Scene_4_Student_Practice",
     ]
 
+    if DEMO:
+
+        session_agenda = [d["id"] for d in json.loads(DIALOG_CONFIG_PATH.read_text(encoding="utf-8"))]
+
     active_dialog_json_path = str(DIALOG_CONFIG_PATH)
     if MANUAL_MODE:
         all_dialogs = json.loads(DIALOG_CONFIG_PATH.read_text(encoding="utf-8"))
@@ -265,6 +273,11 @@ if __name__ == "__main__":
         session_manager.conversation_state.user_model.update({"user_jennifer": "Enne"})
         session_manager.conversation_state.user_model.update({"user_kata": "Soyun2"})
         session_manager.conversation_state.user_model.update({"user_teacher": "Soyun3"})
+        session_manager.conversation_state.user_model.update({"user_kind_1": "Kind 1"})
+        session_manager.conversation_state.user_model.update({"user_kind_2": "Kind 2"})
+        session_manager.conversation_state.user_model.update({"user_kind_3": "Kind 3"})
+        session_manager.conversation_state.user_model.update({"user_kind_4": "Kind 4"})
+        session_manager.conversation_state.user_model.update({"user_kind_5": "Kind 5"})
         # Wait for Enter, a touch on the NAO's head/chest, or the word 'start'.
         wait_for_start(nao=nao, device=device, nlu=nlu)
         session_manager.run()

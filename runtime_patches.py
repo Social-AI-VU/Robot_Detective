@@ -473,6 +473,12 @@ def _install_llm_memory_patch() -> None:
         "zijn vrouwen (zij, haar). Professor Eddy, Shukri, Toon en Rami zijn mannen of jongens (hij, hem). "
         "Robin is een robot (hij)."
     )
+    try:  # nardial 0.4.4+: listen() takes listen_type / listen_settings
+        import nardial.listen_settings  # noqa: F401
+        new_listen_api = True
+    except ImportError:
+        new_listen_api = False
+
     memory_rules = (
         "\n\nGEHEUGEN EN GESPREK\n"
         "- Hieronder staat wat er zojuist gezegd is. Gebruik dit als je geheugen: stel nooit een vraag "
@@ -583,6 +589,11 @@ def _install_llm_memory_patch() -> None:
         return text
 
     def _said_quit(user_input: str, quit_phrases) -> bool:
+        # Only a short answer counts as "I want to stop" ("doei", "dag Eddy", "ik ben klaar"). A whole
+        # question that happens to contain a quit word does not: speech recognition heard "Eddy, waar heb
+        # jij voor het laatst dag nagezien" (... de achtbaan gezien) and the interview ended unanswered.
+        if len(re.findall(r"\w+", user_input or "")) > 4:
+            return False
         for phrase in quit_phrases or []:
             if phrase and re.search(r"\b" + re.escape(phrase) + r"\b", user_input, re.IGNORECASE):
                 return True
@@ -600,7 +611,11 @@ def _install_llm_memory_patch() -> None:
 
     async def _run_llm_exchange(self, prompt: str, max_turns: int, set_variable=None, quit_phrases=None,
                                 quit_signal=None, speak_first: bool = True, duration=None,
-                                rag_enabled: bool = False, index_name=None, voice_settings=None):
+                                rag_enabled: bool = False, index_name=None, voice_settings=None,
+                                listen_settings=None, **_ignored):
+        # nardial 0.4.4+ passes listen_settings (the move's listen settings) and listens with
+        # listen_type="ask_llm"; older versions have neither, so only pass them on when supported.
+        listen_kwargs = {"listen_type": "ask_llm", "listen_settings": listen_settings} if new_listen_api else {}
         agent = self.conversation_agent
         character = getattr(self, "character", None)
         if voice_settings is None and character:
@@ -645,7 +660,7 @@ def _install_llm_memory_patch() -> None:
             timeout = remaining_time()
             if timeout is not None and timeout <= 0:
                 return
-            result = await agent.orchestrator.listen()
+            result = await agent.orchestrator.listen(**listen_kwargs)
             heard = (result.transcript or "").strip()
             self._record_user(MOVE_ANSWER_LLM, heard)
             if _said_quit(heard, quit_phrases):
@@ -699,7 +714,7 @@ def _install_llm_memory_patch() -> None:
             timeout = remaining_time()
             if timeout is not None and timeout <= 0:
                 return
-            result = await agent.orchestrator.listen()
+            result = await agent.orchestrator.listen(**listen_kwargs)
             heard = (result.transcript or "").strip()
             self._record_user(MOVE_ANSWER_LLM, heard)
             if set_variable and heard:
@@ -863,12 +878,29 @@ def _install_llm_memory_patch() -> None:
             question = move.get("text", "")
             await agent.say(question, voice_settings=voice_settings)
             self._record_robot(MOVE_ASK_YESNO, question)
-            result = await agent.orchestrator.listen()
+            # Tell nardial (0.4.4) a ja/nee answer is expected: its keyword shortcut then stops listening
+            # as soon as a short "ja" / "nee hoor" is heard, instead of waiting out the whole listen window.
+            # Answers of more than 3 words are heard in full. 0.6 s instead of 0.3 s: a child who goes on
+            # after "ja" ("ja, mijn oma...") is not cut off straight away.
+            orchestrator = agent.orchestrator
+            listen_kwargs = {}
+            if hasattr(orchestrator.interaction_conf, "get_yesno_keywords"):
+                listen_kwargs = dict(listen_type="ask_yesno", keywords=orchestrator.interaction_conf.get_yesno_keywords(),
+                                     listen_settings={"keyword_confirm_delay": 0.6, **(move.get("listen_settings") or {})})
+            result = await orchestrator.listen(context={"answer_yesno": 1}, **listen_kwargs)
             heard = (result.transcript or "").strip()
             self._record_user(MOVE_ANSWER_YESNO, heard)
 
             answer, reaction = _quick_yes_no(heard), ""
+            method = "words" if answer else None
+            if answer is None and len(heard.split()) <= 3:
+                # the keyword shortcut matched: nardial gives the answer as the intent
+                from nardial.providers.nlu import INTENT_YESNO_NO, INTENT_YESNO_YES
+
+                answer = {INTENT_YESNO_YES: "yes", INTENT_YESNO_NO: "no"}.get(getattr(result, "intent", None))
+                method = "keyword" if answer else None
             if answer is None and heard:
+                method = "language_model"
                 character = move.get("character") or "robin"
                 prompt = open_yes_no_prompt.format(name=_speaker({"role": "robot", "character": character}),
                                                    question=question) + "\n" + pronoun_rule
@@ -880,8 +912,16 @@ def _install_llm_memory_patch() -> None:
                 reaction = _limit_questions(_strip_speaker_labels(said.group(1).strip()), 0) if said else ""
                 if reaction.strip("().- ").lower() in ("", "niets", "leeg", "geen"):
                     reaction = ""
+            if answer is None:  # no ja or nee in the answer (or nothing heard): the story takes the no branch
+                method = "default" if heard else "no_answer"
             answer = answer or "no"
             print(f"[JA/NEE] heard {heard!r} -> {answer}" + (f", reaction: {reaction!r}" if reaction else ""), flush=True)
+            try:
+                import session_log
+
+                session_log.log("yesno", heard=heard, answer=answer, method=method, reaction=reaction or None)
+            except Exception:
+                pass
             if reaction:
                 await agent.say(reaction, voice_settings=voice_settings)
                 self._record_robot(md.MOVE_LLM_FOLLOWUP, reaction)
@@ -918,10 +958,11 @@ def _install_listen_timeout_patch() -> None:
         except Exception:
             return 12.0
 
-    async def listen(self, context=None, timeout=None):
+    async def listen(self, context=None, timeout=None, **kwargs):
+        # **kwargs: nardial 0.4.4+ also passes listen_type, keywords and listen_settings.
         window = _listen_timeout_sec()
         timeout = window if timeout is None else min(float(timeout), window)
-        return await original_listen(self, context=context, timeout=timeout)
+        return await original_listen(self, context=context, timeout=timeout, **kwargs)
 
     InteractionOrchestrator.listen = listen
 
@@ -1311,9 +1352,17 @@ def _install_skippable_waits_patch() -> None:
         return
 
     async def handle_move_timed_wait(self, move):
+        # A researcher block (session 0 demo): show what the researcher does now, with the children's names.
+        note = move.get("researcher_note") if isinstance(move, dict) else None
+        if note:
+            import re as _re
+
+            note = _re.sub(r"%(\w+)%", lambda m: str(self.user_model.get(m.group(1)) or m.group(0)), note)
+            print("\n" + "=" * 78 + "\n[ONDERZOEKER] " + note + "\n" + "=" * 78, flush=True)
         move = MoveTimedWait.from_dict(move)
         duration = float(move.duration_seconds or 0)
         skipped = False
+        started, paused = monotonic(), 0.0
         if duration > 0:
             print(f"\n[PAUSE] {duration:.0f} s. Press S or space in this window to skip.", flush=True)
             while msvcrt.kbhit():  # ignore keys pressed before the pause started
@@ -1329,10 +1378,15 @@ def _install_skippable_waits_patch() -> None:
                 await asyncio.sleep(step)
                 if control is not None and control.paused:  # session paused (P): the clock stands still
                     end += step
+                    paused += step
+        # waited/skipped/paused: for the session log (how long a discussion really lasted).
         self._record_system(
             MOVE_TIMED_WAIT,
             f"Skipped a {duration:.0f} second pause" if skipped else f"Waited {move.duration_seconds} seconds",
             duration_seconds=move.duration_seconds,
+            waited_seconds=round(monotonic() - started - paused, 1),
+            paused_seconds=round(paused, 1),
+            skipped=skipped,
         )
 
     md.MiniDialog.handle_move_timed_wait = handle_move_timed_wait
@@ -1430,13 +1484,22 @@ def _install_session_setup_patch() -> None:
         and 1 reset this themselves; now every runner does. Keep it with RESET_PARTICIPANT_STATE=0."""
         if participant_id is None or os.getenv("RESET_PARTICIPANT_STATE", "1").strip().lower() not in {"1", "true", "yes", "y"}:
             return
+        # Archive, never delete: a restart under the same number would otherwise wipe a session that was
+        # completed and saved (participants/archive/<id>_<time>.json).
+        import datetime
+
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
         for path in {Path.cwd() / "participants" / f"{participant_id}.json",
                      Path(__file__).resolve().parent / "participants" / f"{participant_id}.json"}:
             try:
                 if path.exists():
-                    path.unlink()
+                    archive = path.parent / "archive"
+                    archive.mkdir(exist_ok=True)
+                    path.rename(archive / f"{participant_id}_{stamp}.json")
+                    print(f"[RESET] Earlier saved session of participant {participant_id} moved to "
+                          f"{archive.name}/{participant_id}_{stamp}.json", flush=True)
             except Exception as exc:
-                print(f"[RESET] Could not delete {path}: {exc}", flush=True)
+                print(f"[RESET] Could not archive {path}: {exc}", flush=True)
         try:
             from nardial.user_model import UserModel
 
@@ -1550,6 +1613,72 @@ DANCE_MOVES = [
 ]
 
 
+def _env_on(name: str, default: str = "1") -> bool:
+    return os.getenv(name, default).strip().lower() in {"1", "true", "yes", "y", "on"}
+
+
+def _install_listen_features_patch() -> None:
+    """
+    nardial 0.4.4 listen features, switched on for every episode (no episode script needs to change):
+
+    - Keyword shortcut: stop listening as soon as a short expected answer is recognised (a clear "ja"
+      or "nee", or an ask_options option). Off with KEYWORD_SHORTCUT=0 in conf/.env. Questions with
+      "open_answer": true still listen for the whole answer (see _with_open_answer).
+    - VAD endpointing: stop listening VAD_SILENCE_DELAY seconds (default 0.8) after a child has spoken
+      and then gone quiet, instead of waiting for Dialogflow or the time limit. Uses a voice detector
+      (SIC Voice Detection service, `run-voice-detection`) on the same microphone as Dialogflow.
+      Off with VAD_ENDPOINTING=0. If the detector cannot be started (nardial[vad] not installed, or
+      the service not running), the episode continues without it.
+
+    With nardial older than 0.4.4 this patch does nothing.
+    """
+    try:
+        from nardial.conversation_agent import ConversationAgent
+        from nardial.interaction_orchestrator import InteractionConfig
+        from nardial.providers.nlu.dialogflow import DialogflowNLUProvider
+        import nardial.listen_settings  # noqa: F401  (only in nardial 0.4.4+)
+    except Exception:
+        return
+
+    # Remember the microphone Dialogflow listens to, so the voice detector can use the same one.
+    original_nlu_init = DialogflowNLUProvider.__init__
+
+    def nlu_init(self, conf, mic=None, *args, **kwargs):
+        self._robot_detective_mic = mic
+        original_nlu_init(self, conf, mic, *args, **kwargs)
+
+    DialogflowNLUProvider.__init__ = nlu_init
+
+    original_agent_init = ConversationAgent.__init__
+
+    def agent_init(self, *args, **kwargs):
+        config = kwargs.get("int_config")
+        if config is None:
+            config = kwargs["int_config"] = InteractionConfig()
+        config.keyword_shortcut = _env_on("KEYWORD_SHORTCUT")
+        print("[LISTEN] keyword shortcut (stop at a clear ja/nee): {}".format(
+            "on" if config.keyword_shortcut else "off"), flush=True)
+
+        nlu = kwargs.get("nlu_provider")
+        mic = getattr(nlu, "_robot_detective_mic", None)
+        if kwargs.get("vad_provider") is None and _env_on("VAD_ENDPOINTING") and mic is not None:
+            try:
+                from nardial.providers.vad.sic_voice_detection import SICVoiceDetectionProvider
+
+                kwargs["vad_provider"] = SICVoiceDetectionProvider(mic=mic)
+                config.vad_endpointing = True
+                config.vad_silence_delay = float(os.getenv("VAD_SILENCE_DELAY", "0.8"))
+                print("[LISTEN] voice detection on: stop listening {} s after a child goes quiet".format(
+                    config.vad_silence_delay), flush=True)
+            except Exception as exc:
+                print("[LISTEN] voice detection NOT available, continuing without it ({}: {}). Install "
+                      "nardial[vad] and start run-voice-detection to use it.".format(type(exc).__name__, exc),
+                      flush=True)
+        original_agent_init(self, *args, **kwargs)
+
+    ConversationAgent.__init__ = agent_init
+
+
 def apply_runtime_patches() -> None:
     _install_nardial_tts_manager_shim()
     _install_rag_timeout_and_fallback_patch()
@@ -1564,9 +1693,17 @@ def apply_runtime_patches() -> None:
     _install_session_setup_patch()
     _install_connector_timing_patch()
     _install_listen_timeout_patch()
+    _install_listen_features_patch()  # nardial 0.4.4: keyword shortcut + voice detection
     _install_session_controls_patch()  # nardial 0.4 pause/skip keys (also stops listening on time)
     _install_listen_beep_patch()
     # Before the character style patch, so the eyes change colour first and the pause follows.
     _install_pause_patch()
     _install_character_style_patch()
+    # Last: the research log wraps the patched behaviour (logs/sessions, see docs/session_log.md).
+    try:
+        import session_log
+
+        session_log.install()
+    except Exception as exc:
+        print(f"[SESSION LOG] could not be installed: {exc}", flush=True)
     _install_ask_character_voice_patch()

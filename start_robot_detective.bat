@@ -32,6 +32,12 @@ SET EPISODE_VERSION=kort
 SET EPISODE_LANGUAGE=nl
 IF NOT "%EP%"=="0" GOTO :languagedone
 echo.
+echo  Which session 0?
+echo    [K] kennismaking: the short introduction (~15 min)
+echo    [D] demo: the full session 0 with practice case (~40 min, Dutch only)
+choice /c KD /n /m "Choice: "
+IF ERRORLEVEL 2 SET EPISODE_VERSION=demo& GOTO :languagedone
+echo.
 echo  Which language?
 echo    [N] Nederlands
 echo    [E] English (English speech recognition and Robin's English knowledge)
@@ -99,6 +105,8 @@ SET NEEDED=redis elevenlabs
 IF "%LLM_LOCAL%"=="1" echo Local language model ^(LLM_BACKEND=local^): the GPT service is not needed. Make sure Ollama is running.
 IF "%NEED_GPT%"=="1" SET NEEDED=%NEEDED% gpt
 IF NOT "%MODE%"=="4" SET NEEDED=%NEEDED% dialogflow
+REM Voice detection: stops listening shortly after a child goes quiet (VAD_ENDPOINTING=0 in conf\.env: off).
+IF NOT "%MODE%"=="4" SET NEEDED=%NEEDED% vad
 echo.
 call echo %%date%% %%time%%  launcher: checking services: %NEEDED%>>"%REPO%\logs\startup_times.log"
 REM Restart Dialogflow and GPT before every episode: an episode stopped with Ctrl+C can leave its

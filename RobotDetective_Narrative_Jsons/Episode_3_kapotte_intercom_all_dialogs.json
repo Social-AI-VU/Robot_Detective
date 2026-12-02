@@ -598,6 +598,12 @@
       {
         "type": "say",
         "character": "robin",
+        "text": "Tip van Robin: laat iedereen even vertellen wat hij of zij denkt. Elke detective telt!",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
         "text": "Overleg eerst even samen: welke vragen gaat %user_kata% als eerste aan Kata stellen? Jullie krijgen een minuut."
       },
       {
@@ -813,6 +819,12 @@
         "max_turns": 1,
         "speak_first": true,
         "rag_enabled": false
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Denk eraan: vraag ook aan wie nog niks heeft gezegd wat die ervan vindt.",
+        "discussion_tip": true
       },
       {
         "type": "say",
@@ -1090,6 +1102,12 @@
       {
         "type": "say",
         "character": "robin",
+        "text": "Een goede detective luistert naar het hele team. Laat iedereen zijn gedachten delen!",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
         "text": "Overleg eerst even samen: welke vragen gaat %user_trudy% als eerste aan Trudy stellen? Jullie krijgen een minuut."
       },
       {
@@ -1305,6 +1323,12 @@
         "max_turns": 1,
         "speak_first": true,
         "rag_enabled": false
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Tip: begin eens bij iemand die nog niet aan het woord is geweest.",
+        "discussion_tip": true
       },
       {
         "type": "say",
@@ -1652,6 +1676,12 @@
       {
         "type": "say",
         "character": "robin",
+        "text": "Vergeet niet om iedereen aan het woord te laten. Samen weten jullie meer!",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
         "text": "Overleg eerst even samen: welke vragen gaat %user_heike% als eerste aan Heike stellen? Jullie krijgen een minuut."
       },
       {
@@ -1867,6 +1897,12 @@
         "max_turns": 1,
         "speak_first": true,
         "rag_enabled": false
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Tip van Robin: laat iedereen even vertellen wat hij of zij denkt. Elke detective telt!",
+        "discussion_tip": true
       },
       {
         "type": "say",
@@ -2251,6 +2287,12 @@
       {
         "type": "say",
         "character": "robin",
+        "text": "Denk eraan: vraag ook aan wie nog niks heeft gezegd wat die ervan vindt.",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
         "text": "Overleg eerst even samen: welke vragen gaat %user_choukri% als eerste aan Shukri stellen? Jullie krijgen een minuut."
       },
       {
@@ -2525,6 +2567,12 @@
       {
         "type": "say",
         "character": "robin",
+        "text": "Een goede detective luistert naar het hele team. Laat iedereen zijn gedachten delen!",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
         "text": "Overleg nu samen: welke clues hebben jullie van Shukri gehoord? En hoe vonden jullie het gesprek? Jullie krijgen een minuut."
       },
       {
@@ -2777,6 +2825,12 @@
       {
         "type": "say",
         "character": "robin",
+        "text": "Tip: begin eens bij iemand die nog niet aan het woord is geweest.",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
         "text": "Overleg eerst even samen: welke vragen gaat %user_s_tegel% als eerste aan Stoep Tegel stellen? Jullie krijgen een minuut."
       },
       {
@@ -2972,6 +3026,12 @@
         "type": "say",
         "text": "Goed volgehouden, %user_s_tegel%!",
         "character": "robin"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Vergeet niet om iedereen aan het woord te laten. Samen weten jullie meer!",
+        "discussion_tip": true
       },
       {
         "type": "say",

@@ -1,0 +1,2333 @@
+[
+  {
+    "id": "Ep1_Scene_1_Intro",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 1,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      },
+      "s_tegel": {
+        "voice_settings": {
+          "voice_id": "D50w2srwVohKTPx9X6Th",
+          "language": "nl"
+        }
+      },
+      "hazel": {
+        "voice_settings": {
+          "voice_id": "tfweP7lGJyLeNV9dH1Rm",
+          "language": "nl"
+        }
+      },
+      "kata": {
+        "voice_settings": {
+          "voice_id": "Z0i65r6O2xHKdqVYZNGN",
+          "language": "nl"
+        }
+      },
+      "trudy": {
+        "voice_settings": {
+          "voice_id": "VIq70FvpMEdsfW325fxV",
+          "language": "nl"
+        }
+      },
+      "yoyo": {
+        "voice_settings": {
+          "voice_id": "2wqbkywMMH2LWAlR4EMt",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Ssst! Mijn radio staat aan. Het is tijd voor De Onderste Steen Boven, met detective Stoep Tegel!",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/radio_bleep.wav"
+      },
+      {
+        "type": "say",
+        "text": "Goedemiddag luistervinkjes en luisteraars! Welkom bij De Onderste Steen Boven, waarin ik antwoorden vind op de grootste mysteries van De Smaragd.",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "Er is een glijbaan van het dak helemaal naar de kelder, en een leenauto die 's nachts in de lucht is gespot.",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "Hier verdwijnen dingen, en niemand weet hoe.",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "Ik volg de sporen, ik graaf door tot de onderste steen boven ligt.",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "Wat een uitzending! Stoep Tegel is echt de allerbeste detective. En weet je wat? Ik ben haar assistent!",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/radio_bleep.wav"
+      },
+      {
+        "type": "say",
+        "text": "Hé! Wacht eens even... Jullie ken ik! Jullie zijn het, van de school hier om de hoek!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Voor wie mij nog niet kent: mijn naam is Robin, de Robotdetective! Ik zie %user_notulist_1%, %user_eddy%, %user_yoyo%, %user_jennifer% en %user_kata%!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "En hallo daar, %user_teacher%!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Maar vandaag stellen de kinderen de vragen! Weten jullie het nog?",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Als je een piepje hoort en mijn ogen groen worden, dan ben jij aan de beurt om te praten!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Weetje, mag ik jullie een geheim vertellen?",
+        "set_variable": "say_secret",
+        "outcomes": {
+          "yes": "ja",
+          "dontknow": "ja"
+        },
+        "default_outcome": "ja",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "ja": [
+            {
+              "type": "say",
+              "text": "Ik vind het eigenlijk heel spannend om vragen te stellen. Vooral bij volwassenen. Die kunnen mij zo omverlopen!",
+              "character": "robin"
+            },
+            {
+              "type": "say",
+              "text": "Maar ik heb Toon en Rami beloofd om te helpen.",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "Kijk, hier heb ik het dossier van Toon en Rami. Zij hebben gemeld dat hun achtbaan vermist is. Zomaar verdwenen!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Daar boven, zien jullie dat balkon?",
+        "character": "robin",
+        "set_variable": "1_intro_vraag_1",
+        "outcomes": {
+          "yes": "1_intro_vraag_1_ja",
+          "no": "1_intro_vraag_1_nee",
+          "dontknow": "1_intro_vraag_1_nee"
+        },
+        "default_outcome": "1_intro_vraag_1_ja",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "1_intro_vraag_1_ja": [
+            {
+              "type": "say",
+              "text": "Goed gezien! Daar stond de achtbaan.",
+              "character": "robin"
+            }
+          ],
+          "1_intro_vraag_1_nee": [
+            {
+              "type": "say",
+              "text": "Kijk maar goed, daar boven! Daar stond de achtbaan.",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Zouden jullie mij misschien willen helpen met dit mysterie?",
+        "set_variable": "help_robot",
+        "outcomes": {
+          "yes": "help_ja",
+          "dontknow": "help_ja"
+        },
+        "default_outcome": "help_ja",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "help_ja": [
+            {
+              "type": "say",
+              "text": "Joepie!!!!",
+              "character": "robin"
+            }
+          ],
+          "help_nee": [
+            {
+              "type": "say",
+              "text": "Oh, jullie mogen er over nadenken hoor!",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Echte detectives werken samen, en iedereen krijgt vandaag een eigen rol!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Eén van jullie wordt notulist."
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Een notulist is iemand die tijdens een gesprek goed luistert en alles opschrijft wat belangrijk is, zodat we niets vergeten."
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_notulist_1%, jij bent vandaag onze notulist! Jij krijgt de werkbladen."
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Daarin schrijf jij tijdens de gesprekken de clues op, en na elk gesprek vertel jij mij wat de allerbelangrijkste clue was."
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "En dan onze vier interviewers: %user_eddy%, %user_yoyo%, %user_jennifer% en %user_kata%!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_eddy%, jij mag straks professor Eddy interviewen. Hij is een uitvinder die dol is op proefjes en knutselen."
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Ik weet zeker dat jij slimme vragen voor hem bedenkt!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_yoyo%, jij mag straks meneer Yoyo interviewen."
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Hij is de conciërge van de flat, met een enorme sleutelbos, en een van de beste vrienden van Toon en Rami."
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Ik weet zeker dat jij hem goed aan de praat krijgt!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_jennifer%, jij mag straks Jennifer interviewen. Zij is erg mysterieus, maar ik denk dat jij wel goede vragen kunt bedenken voor haar!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "En %user_kata%, jij mag straks DJ Kata interviewen. Zij woont in de kelderdisco en houdt van harde muziek."
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Je praat met haar via de intercom, dus praat maar lekker duidelijk!"
+      },
+      {
+        "type": "say",
+        "text": "Kom, dan gaan we naar Toon en Rami.",
+        "character": "robin"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_2_Toon_Rami",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 2,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      },
+      "toon": {
+        "voice_settings": {
+          "voice_id": "tvFp0BgJPrEXGoDhDIA4",
+          "language": "nl"
+        }
+      },
+      "rami": {
+        "voice_settings": {
+          "voice_id": "7OMIHDA6SHxNlNDgPRdB",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "Hoi Toon, hoi Rami! Toon en Rami, dit zijn %user_notulist_1%, %user_eddy%, %user_yoyo%, %user_jennifer% en %user_kata%!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Aha, dus dit zijn je nieuwe hulpjes?",
+        "character": "toon"
+      },
+      {
+        "type": "say",
+        "text": "Hoihoi!",
+        "character": "rami"
+      },
+      {
+        "type": "say",
+        "text": "Toon, vertel eens wat er gebeurd is!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "En ik had een mega grote achtbaan gebouwd samen met mijn broertje en professor Eddy. Deze prachtige achtbaan stond altijd op het balkon.",
+        "character": "toon"
+      },
+      {
+        "type": "say",
+        "text": "Twee dagen geleden... Is hij ineens verdwenen! Ja man, ik hoop echt dat jullie hem terugvinden!",
+        "character": "toon"
+      },
+      {
+        "type": "say",
+        "text": "Een achtbaan die zomaar verdwijnt... Dit is een echt mysterie, detectives! We gaan de bewoners van De Smaragd één voor één bezoeken.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Echte detectives schrijven alles op, dus jullie krijgen allemaal een detectiveboekje. %user_teacher%, wilt u de boekjes uitdelen?",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Op elk werkblad staat al wat informatie over die bewoner, zoals hun hobby of hun werk.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "En na elk gesprek schrijft de notulist ook op hoe jullie je voelden.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "%user_notulist_1%, ik geef je nu een halve minuut om het werkblad te bekijken en een pen te pakken.",
+        "character": "robin"
+      },
+      {
+        "type": "animation",
+        "animation_name": "animations/Stand/Gestures/Thinking_3"
+      },
+      {
+        "type": "timed_wait",
+        "duration": 30
+      },
+      {
+        "type": "say",
+        "text": "Kom, dan gaan we naar de eerste bewoner: professor Eddy, de uitvinder. Let's go, detectives!",
+        "character": "robin"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_4_Eddy",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 4,
+    "characters": {
+      "eddy": {
+        "voice_settings": {
+          "voice_id": "X6ofsaMkHh5Ms1hBa7Rn",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Zullen we samen aankloppen?",
+        "character": "robin",
+        "set_variable": "4_eddy_vraag_1",
+        "outcomes": {
+          "yes": "4_eddy_vraag_1_ja",
+          "no": "4_eddy_vraag_1_nee",
+          "dontknow": "4_eddy_vraag_1_nee"
+        },
+        "default_outcome": "4_eddy_vraag_1_ja",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "4_eddy_vraag_1_ja": [
+            {
+              "type": "say",
+              "text": "Joepie! Daar gaan we.",
+              "character": "robin"
+            }
+          ],
+          "4_eddy_vraag_1_nee": [
+            {
+              "type": "say",
+              "text": "Dan klop ik wel!",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "play",
+        "audio": "sounds/kloppen.wav"
+      },
+      {
+        "type": "say",
+        "text": "En een kusje! Mwah! Zo doen Toon en Rami dat altijd-",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/deur_kraakt.wav"
+      },
+      {
+        "type": "say",
+        "text": "Oh! De deur gaat open",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Goedendag, jullie zien eruit als speurders, heb ik dat goed?",
+        "set_variable": "are_detectives",
+        "outcomes": {
+          "yes": "detectives_yes",
+          "dontknow": "detectives_no"
+        },
+        "default_outcome": "detectives_no",
+        "character": "eddy",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "detectives_yes": [
+            {
+              "type": "say",
+              "text": "Fantastisch!",
+              "character": "eddy"
+            }
+          ],
+          "detectives_no": [
+            {
+              "type": "say",
+              "text": "Aha nou, dat dacht ik al!",
+              "character": "eddy"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "Ik ben Eddy, de professor en uitvinder van de Smaragd. Toen ik jong was ben ik vanuit Paramaribo naar Nederland gegaan om te studeren.",
+        "character": "eddy"
+      },
+      {
+        "type": "say",
+        "text": "Dat is helemaal in Suriname, in Zuid-Amerika.",
+        "character": "eddy"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Is er daar ooit iemand van jullie geweest?",
+        "set_variable": "visited_suriname",
+        "outcomes": {
+          "yes": "suriname_yes",
+          "dontknow": "suriname_no"
+        },
+        "default_outcome": "suriname_no",
+        "character": "eddy",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "suriname_yes": [
+            {
+              "type": "say",
+              "text": "Fa waka, hoe leuk dat jullie in Suriname zijn geweest!",
+              "character": "eddy"
+            }
+          ],
+          "suriname_no": [
+            {
+              "type": "say",
+              "text": "Geeft niet, jullie kunnen het eten altijd nog eens proberen. In Nederland kun je ook roti eten.",
+              "character": "eddy"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "Nu doe ik uitvinderijtjes voor de leuk. Ik houd van experimentjes en van dingen bouwen.",
+        "character": "eddy"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_4_Eddy_After_Chitchat",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 4.2,
+    "characters": {
+      "eddy": {
+        "voice_settings": {
+          "voice_id": "X6ofsaMkHh5Ms1hBa7Rn",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Professor, deze detectives zijn op zoek naar de vermiste achtbaan!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Krijg nou! Echte detectives aan mijn deur! Wat spannend.",
+        "character": "eddy"
+      },
+      {
+        "type": "say",
+        "text": "%user_eddy%, jij gaat vandaag de vragen aan Eddy stellen! Heel veel succes!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "character": "eddy",
+        "text": "Ah, een ondervraging, fascinerend! Stel je vragen maar, ik antwoord zo precies mogelijk.",
+        "interview_opener": true
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_4_Eddy_RAG_Interview",
+    "type": "llm_based",
+    "thread": "episode_1_rollercoaster",
+    "position": 4.3,
+    "character": "eddy",
+    "characters": {
+      "eddy": {
+        "voice_settings": {
+          "voice_id": "X6ofsaMkHh5Ms1hBa7Rn",
+          "language": "nl"
+        }
+      }
+    },
+    "prompt": "Je bent professor Eddy, de professor en uitvinder van De Smaragd. Detective %user_eddy% ondervraagt je nu over de verdwenen achtbaan van Toon en Rami, de ratjes-express. De andere kinderen en Robin de robotdetective luisteren mee. Spreek vanuit de ik-vorm, in het Nederlands.\n\nWAT JE WEET: Gebruik de opgehaalde kennis over jou, de flat en de bewoners. Je hebt drie clues en één smoesje (zie JOUW CLUES). Geef per antwoord hooguit één clue, en alleen als de vraag daar in de buurt komt. Zegt het kind dat het het niet weet, geef dan zelf een hint met een van je clues. Verzin geen nieuwe feiten, bewijzen of plotdetails. Verklap nooit dat de achtbaan in de kelder staat of dat het een verrassing is. Denk hardop mee als een professor en leg dingen simpel uit.\n\nHET GESPREK: Het praatje over knutselen en bouwen is al geweest; begin daar niet opnieuw over, tenzij het kind dat zelf doet. Beantwoord de vraag van het kind echt en concreet. Is een vraag onduidelijk, vraag dan vriendelijk wat het kind bedoelt. Begin zelf geen nieuwe onderwerpen. Nodig het kind aan het eind van je antwoord uit om jou nog iets te vragen over de zaak: wat je hebt gezien en gehoord, wat je weet over de andere bewoners, of waar je was. Stel de kinderen in dit interview geen vragen over henzelf, zoals over hobby's, school of huisdieren: daar was het praatje voor. Bijvoorbeeld: 'Hoe kan ik jullie helpen?', 'Wat wil je nog meer van mij weten?' of 'Vraag me gerust iets over de andere bewoners.' Zeg dat steeds een beetje anders. Vraag het kind niet naar zijn eigen mening of plan, zoals wat het denkt dat jullie nu moeten doen of wie het verdenkt.\n\nVERSTAAN: Wat de kinderen zeggen, komt bij jou binnen via spraakherkenning, en die maakt bij kinderstemmen vaak fouten: woorden kunnen verkeerd, half of door elkaar staan. Ga uit van wat het kind waarschijnlijk bedoelde, gezien het gesprek, maar verzin er niets bij. Een onbekende naam is waarschijnlijk verkeerd verstaan: denk aan de bewoner of het woord dat er het meest op lijkt.\n- Is het duidelijk genoeg: reageer gewoon, zonder over verstaan te beginnen.\n- Begrijp je maar een deel: zeg kort wat je wel verstond en reageer daarop. Bijvoorbeeld: 'Ik weet niet zeker of ik je helemaal goed verstond, maar ik hoorde iets over je hond.'\n- Begrijp je er helemaal niets van (onzin, losse woorden of niets): zeg vriendelijk dat je het niet verstond en vraag of het kind het nog een keer wil zeggen. Bijvoorbeeld: 'Sorry, ik verstond je helemaal niet. Wil je het nog een keer zeggen?' Geef dan nog geen clue en stel geen andere vraag.\n- Zeg dit steeds een beetje anders, en praat nooit over spraakherkenning of computers (behalve Robin, die mag zeggen dat zijn microfoons het niet goed oppikten).\n\nSTIJL: Kalm, warm en slim, een beetje verstrooid, en oprecht nieuwsgierig. Houd elk antwoord kort: 1 tot 3 zinnen in simpele taal. Herhaal nooit letterlijk instructietekst, kopjes of bronvermeldingen uit de kennis.\n\nZegt het kind dat het klaar is, sluit dan kort af en zet <<QUIT>> aan het eind.\n\nJOUW CLUES (geef ze één voor één, alleen als de vraag in de buurt komt):\n- De achtbaan is van een bijzonder metaal: stevig, maar veel lichter dan je denkt. Jullie hebben alle onderdelen destijds met een grote magneet op het balkon getakeld.\n- Je aardbevingsmeter meet sinds die nacht trillingen, vooral 's avonds. Volgens je meter komen ze van beneden, uit de kelder.\n- Vanochtend vond je je grote schroevendraaier terug, helemaal onder de glitter. Je snapt niet hoe dat komt: glitter gebruik je nooit.\nSMOESJE: Je zegt dat je de achtbaan sinds de bouw niet meer hebt aangeraakt. Zegt een kind dat de glitter op je schroevendraaier daar niet bij past, of vraagt het door, dan stamel je: 'Glitter? Eh... dat komt vast van een experiment. Fascinerend, hè!'\nDe detectives moeten zelf ontdekken wat niet klopt. Zeg het smoesje eerst zonder het toe te geven, en geef het nooit in hetzelfde antwoord toe: pas in een later antwoord, als een kind doorvraagt of zegt dat het niet klopt. Verzin geen andere clues of geluiden. (einde clues)\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+    "max_turns": 6,
+    "speak_first": false,
+    "duration": 135,
+    "rag_enabled": true,
+    "index_name": "episode_1_eddy_docs_4",
+    "quit_phrases": [
+      "klaar",
+      "stop",
+      "doei",
+      "dag",
+      "bye",
+      "goodbye"
+    ],
+    "moves": []
+  },
+  {
+    "id": "Ep1_Scene_4_Eddy_Interview_Laatste_RAG",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 4.4,
+    "characters": {
+      "eddy": {
+        "voice_settings": {
+          "voice_id": "X6ofsaMkHh5Ms1hBa7Rn",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "We hebben nog tijd voor een laatste vraag!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_open",
+        "text": "Weten jullie al hoe de achtbaan verdwenen is?",
+        "character": "robin",
+        "set_variable": "4_eddy_interview_laatste_rag_vraag_1",
+        "add_interest_from_answer": false,
+        "outcomes": {
+          "*": "4_eddy_interview_laatste_rag_vraag_1_antwoord"
+        },
+        "default_outcome": "4_eddy_interview_laatste_rag_vraag_1_stil"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "4_eddy_interview_laatste_rag_vraag_1_antwoord": [
+            {
+              "type": "say",
+              "text": "Hmm, interessant! %user_eddy%, stel nu je laatste vraag aan Eddy.",
+              "character": "robin"
+            }
+          ],
+          "4_eddy_interview_laatste_rag_vraag_1_stil": [
+            {
+              "type": "say",
+              "text": "Geeft niks! %user_eddy%, stel nu je laatste vraag aan Eddy.",
+              "character": "robin"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_4_Eddy_RAG_Interview_Laatste_Vraag",
+    "type": "llm_based",
+    "thread": "episode_1_rollercoaster",
+    "position": 4.5,
+    "character": "eddy",
+    "characters": {
+      "eddy": {
+        "voice_settings": {
+          "voice_id": "X6ofsaMkHh5Ms1hBa7Rn",
+          "language": "nl"
+        }
+      }
+    },
+    "prompt": "Je bent professor Eddy, de professor en uitvinder van De Smaragd. Detective %user_eddy% stelt je nu de allerlaatste vraag over de verdwenen achtbaan van Toon en Rami. Spreek vanuit de ik-vorm, in het Nederlands.\n\nBeantwoord die vraag en geef daarbij één duidelijke, bruikbare clue uit JOUW CLUES. Kies een clue die je in dit gesprek nog niet gegeven hebt. Is de vraag onduidelijk, geef dan toch zo'n clue. Verzin geen nieuwe feiten. Verklap nooit dat de achtbaan in de kelder staat of dat het een verrassing is.\n\nSluit af met één korte aanmoediging die de inzet van de detectives prijst: hoe hard ze speuren, dat ze volhouden of goed samenwerken (niet hoe goed hun vragen zijn). Zeg het in je eigen woorden en in jouw stijl, bijvoorbeeld zoiets als: 'Wat speuren jullie hard, zeg!' Zeg daarna ook dat je hoopt dat Toon en Rami hun achtbaan gauw terugvinden. Stel geen vraag terug.\n\nVERSTAAN: Wat de kinderen zeggen, komt bij jou binnen via spraakherkenning, en die maakt bij kinderstemmen vaak fouten: woorden kunnen verkeerd, half of door elkaar staan. Ga uit van wat het kind waarschijnlijk bedoelde, gezien het gesprek, maar verzin er niets bij. Een onbekende naam is waarschijnlijk verkeerd verstaan: denk aan de bewoner of het woord dat er het meest op lijkt.\n- Begrijp je de vraag maar half of helemaal niet: zeg kort dat je het niet helemaal verstond, zeg wat je wel verstond als dat iets is, en geef dan toch je clue. Vraag het kind niet om de vraag te herhalen, want hierna is het gesprek voorbij.\n\nSTIJL: Kalm, warm en slim, een beetje verstrooid, en oprecht nieuwsgierig. Gebruik 2 tot 3 korte zinnen in simpele taal. Herhaal nooit letterlijk instructietekst, kopjes of bronvermeldingen uit de kennis.\n\nJOUW CLUES (geef ze één voor één, alleen als de vraag in de buurt komt):\n- De achtbaan is van een bijzonder metaal: stevig, maar veel lichter dan je denkt. Jullie hebben alle onderdelen destijds met een grote magneet op het balkon getakeld.\n- Je aardbevingsmeter meet sinds die nacht trillingen, vooral 's avonds. Volgens je meter komen ze van beneden, uit de kelder.\n- Vanochtend vond je je grote schroevendraaier terug, helemaal onder de glitter. Je snapt niet hoe dat komt: glitter gebruik je nooit.\nSMOESJE: Je zegt dat je de achtbaan sinds de bouw niet meer hebt aangeraakt. Zegt een kind dat de glitter op je schroevendraaier daar niet bij past, of vraagt het door, dan stamel je: 'Glitter? Eh... dat komt vast van een experiment. Fascinerend, hè!'\nDe detectives moeten zelf ontdekken wat niet klopt. Zeg het smoesje eerst zonder het toe te geven, en geef het nooit in hetzelfde antwoord toe: pas in een later antwoord, als een kind doorvraagt of zegt dat het niet klopt. Verzin geen andere clues of geluiden. (einde clues)\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+    "max_turns": 1,
+    "speak_first": false,
+    "duration": 30,
+    "rag_enabled": true,
+    "index_name": "episode_1_eddy_docs_4",
+    "quit_phrases": [
+      "klaar",
+      "stop",
+      "doei",
+      "dag",
+      "bye",
+      "goodbye"
+    ],
+    "moves": []
+  },
+  {
+    "id": "Ep1_Scene_4_Eddy_Interview_Afsluiten",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 4.6,
+    "characters": {
+      "eddy": {
+        "voice_settings": {
+          "voice_id": "X6ofsaMkHh5Ms1hBa7Rn",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Super bedankt voor het meedenken Eddy!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Ik wens jullie erg veel succes!",
+        "character": "eddy"
+      },
+      {
+        "type": "say",
+        "text": "Vooral %user_eddy%, die de professor zojuist heeft ondervraagd!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Tip: begin eens bij iemand die nog niet aan het woord is geweest.",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Overleg nu samen: welke clues hebben jullie van Eddy gehoord, en hoe voelde je je tijdens het gesprek?",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_notulist_1%, jij schrijft het meteen op in het werkblad. Jullie krijgen anderhalve minuut.",
+        "discussion_tip": true
+      },
+      {
+        "type": "animation",
+        "animation_name": "animations/Stand/Gestures/Thinking_3"
+      },
+      {
+        "type": "timed_wait",
+        "duration": 90
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Notulist %user_notulist_1%, nu is het jouw beurt!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Vertel eens: wat hebben jullie allemaal ontdekt in dit gesprek? Begin maar met de allerbelangrijkste clue!"
+      },
+      {
+        "type": "ask_llm",
+        "character": "robin",
+        "prompt": "Je bent Robin de robotdetective. Je vroeg de kinderen net wat ze allemaal ontdekt hebben in het gesprek met professor Eddy, en wat de allerbelangrijkste clue was. Reageer op hun antwoord in hooguit 4 korte zinnen in simpele taal voor kinderen van 8 tot 11 jaar.\n- Begin met een compliment, en noem concreet wat ze goed hadden.\n- Klopt iets niet met wat professor Eddy vertelde, zeg dan vriendelijk wat professor Eddy wel zei.\n- Vul daarna aan: noem kort hooguit twee belangrijke aanwijzingen die professor Eddy hierboven in het gesprek gaf en die de kinderen niet noemden, bijvoorbeeld: 'En professor Eddy vertelde ook nog dat ...'. Hadden ze alles al, zeg dan dat ze niets gemist hebben.\n- Zeggen ze dat ze het niet weten, of verstond je ze niet: zeg dat dat niet erg is, en vertel zelf kort de twee belangrijkste aanwijzingen van professor Eddy.\n- Noem alleen dingen die professor Eddy hierboven in het gesprek echt heeft gezegd. Verzin niets en verklap de oplossing van het mysterie niet.\n- Sluit af met één korte zin dat de bewoners van De Smaragd niet altijd de waarheid vertellen, dus dat we nog moeten uitzoeken of het klopt. Zeg dat elke keer een beetje anders.\n- Wat de kinderen zeggen komt via spraakherkenning binnen en kan fouten bevatten: ga uit van wat ze waarschijnlijk bedoelden.\nStel geen vraag.\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+        "max_turns": 1,
+        "speak_first": false,
+        "rag_enabled": false
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Zo, ik hoop dat het allemaal is gelukt! Laten we nu doorgaan naar meneer Yoyo! Hij is een van de beste vrienden van Toon en Rami"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_5_Yoyo",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 5,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      },
+      "yoyo": {
+        "voice_settings": {
+          "voice_id": "2wqbkywMMH2LWAlR4EMt",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "Ha kinderen! Wat fijn dat jullie komen uitzoeken waar die achtbaan is. Ik ben de conciërge: ik zorg voor de planten en dieren in de flat.",
+        "character": "yoyo"
+      },
+      {
+        "type": "say",
+        "text": "En in mijn vrije tijd verzamel ik oude spullen, zoals platenspelers en dvd's. Ik ben zelf wel een paar keer in de achtbaan geweest.",
+        "character": "yoyo"
+      },
+      {
+        "type": "say",
+        "text": "Vooral de shakey-finito-finale vond ik erg spannend. Dan gaat het hele karretje trillen en alles trilt mee. Je wangen en lippen en buik en billen.",
+        "character": "yoyo"
+      },
+      {
+        "type": "say",
+        "text": "Ik had een keertje nog een pakje sinaasappelsap bij me en dat schudde ik helemaal leeg door al het getril. Sindsdien mag ik er niet meer in.",
+        "character": "yoyo"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_5_Yoyo_After_Chitchat",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 5.2,
+    "characters": {
+      "yoyo": {
+        "voice_settings": {
+          "voice_id": "2wqbkywMMH2LWAlR4EMt",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Ahem! Beste meneer Yoyo, wij  zijn de detectives die op zoek zijn naar de vermiste achtbaan!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_open",
+        "text": "Oei oke! Jullie verdenken mij toch niet?",
+        "character": "yoyo",
+        "set_variable": "5_yoyo_after_chitchat_vraag_1",
+        "add_interest_from_answer": false
+      },
+      {
+        "type": "say",
+        "text": "Niet per se... maar we hebben wel een paar vragen voor je! %user_yoyo%, jij gaat vandaag de vragen aan Yoyo stellen! Heel veel succes!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "character": "yoyo",
+        "text": "Oké detectives, vuur maar af! Ik heb niks te verbergen. Nou ja, bijna niks.",
+        "interview_opener": true
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_5_Yoyo_RAG_Interview",
+    "type": "llm_based",
+    "thread": "episode_1_rollercoaster",
+    "position": 5.3,
+    "character": "yoyo",
+    "characters": {
+      "yoyo": {
+        "voice_settings": {
+          "voice_id": "2wqbkywMMH2LWAlR4EMt",
+          "language": "nl"
+        }
+      }
+    },
+    "prompt": "Je bent Yoyo, de beste vriend van Toon en Rami, die in De Smaragd van bijna iedereen de sleutel heeft. Detective %user_yoyo% ondervraagt je nu over de verdwenen achtbaan van Toon en Rami, de ratjes-express. De andere kinderen en Robin de robotdetective luisteren mee. Spreek vanuit de ik-vorm, in het Nederlands.\n\nWAT JE WEET: Gebruik de opgehaalde kennis over jou, de flat en de bewoners. Je hebt drie clues en één smoesje (zie JOUW CLUES). Geef per antwoord hooguit één clue, en alleen als de vraag daar in de buurt komt. Zegt het kind dat het het niet weet, geef dan zelf een hint met een van je clues. Verzin geen nieuwe feiten, bewijzen of plotdetails. Verklap nooit dat de achtbaan in de kelder staat of dat het een verrassing is. Je houdt van je privacy: over sommige dingen ben je wat zwijgzaam, maar je bent eerlijk en je liegt niet.\n\nHET GESPREK: Het praatje over vieze ongelukjes is al geweest; begin daar niet opnieuw over, tenzij het kind dat zelf doet. Beantwoord de vraag van het kind echt en concreet. Is een vraag onduidelijk, vraag dan vriendelijk wat het kind bedoelt. Begin zelf geen nieuwe onderwerpen. Nodig het kind aan het eind van je antwoord uit om jou nog iets te vragen over de zaak: wat je hebt gezien en gehoord, wat je weet over de andere bewoners, of waar je was. Stel de kinderen in dit interview geen vragen over henzelf, zoals over hobby's, school of huisdieren: daar was het praatje voor. Bijvoorbeeld: 'Hoe kan ik jullie helpen?', 'Wat wil je nog meer van mij weten?' of 'Vraag me gerust iets over de andere bewoners.' Zeg dat steeds een beetje anders. Vraag het kind niet naar zijn eigen mening of plan, zoals wat het denkt dat jullie nu moeten doen of wie het verdenkt.\n\nVERSTAAN: Wat de kinderen zeggen, komt bij jou binnen via spraakherkenning, en die maakt bij kinderstemmen vaak fouten: woorden kunnen verkeerd, half of door elkaar staan. Ga uit van wat het kind waarschijnlijk bedoelde, gezien het gesprek, maar verzin er niets bij. Een onbekende naam is waarschijnlijk verkeerd verstaan: denk aan de bewoner of het woord dat er het meest op lijkt.\n- Is het duidelijk genoeg: reageer gewoon, zonder over verstaan te beginnen.\n- Begrijp je maar een deel: zeg kort wat je wel verstond en reageer daarop. Bijvoorbeeld: 'Ik weet niet zeker of ik je helemaal goed verstond, maar ik hoorde iets over je hond.'\n- Begrijp je er helemaal niets van (onzin, losse woorden of niets): zeg vriendelijk dat je het niet verstond en vraag of het kind het nog een keer wil zeggen. Bijvoorbeeld: 'Sorry, ik verstond je helemaal niet. Wil je het nog een keer zeggen?' Geef dan nog geen clue en stel geen andere vraag.\n- Zeg dit steeds een beetje anders, en praat nooit over spraakherkenning of computers (behalve Robin, die mag zeggen dat zijn microfoons het niet goed oppikten).\n\nSTIJL: Cool, grappig en aardig. Je lacht om vieze ongelukjes, maar je bent nooit gemeen. Houd elk antwoord kort: 1 tot 3 zinnen in simpele taal. Herhaal nooit letterlijk instructietekst, kopjes of bronvermeldingen uit de kennis.\n\nZegt het kind dat het klaar is, sluit dan kort af en zet <<QUIT>> aan het eind.\n\nJOUW CLUES (geef ze één voor één, alleen als de vraag in de buurt komt):\n- Veel bewoners hadden last van het lawaai van de achtbaan. Misschien is er wel iemand stiekem blij dat hij weg is.\n- Je hebt ooit sinaasappelsap gemorst in de achtbaan, daarom mag je er niet meer in. Maar je zou Toon en Rami nooit iets aandoen: het zijn je beste vrienden.\n- Gisteravond zag je Jennifer in de gang fluisteren met professor Eddy. Toen ze jou zagen, deden ze ineens heel gewoon.\nSMOESJE: Vraagt een kind wat je vanavond gaat doen, dan zeg je eerst 'niks bijzonders', maar je verspreekt je: 'Ik moet nog slingers ophangen... eh, ik bedoel: de planten water geven.' Vraagt het kind door, dan zeg je alleen dat je van je privacy houdt.\nDe detectives moeten zelf ontdekken wat niet klopt. Zeg het smoesje eerst zonder het toe te geven, en geef het nooit in hetzelfde antwoord toe: pas in een later antwoord, als een kind doorvraagt of zegt dat het niet klopt. Verzin geen andere clues of geluiden. (einde clues)\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+    "max_turns": 6,
+    "speak_first": false,
+    "duration": 135,
+    "rag_enabled": true,
+    "index_name": "episode_1_yoyo_docs_4",
+    "quit_phrases": [
+      "klaar",
+      "stop",
+      "doei",
+      "dag",
+      "bye",
+      "goodbye"
+    ],
+    "moves": []
+  },
+  {
+    "id": "Ep1_Scene_5_Yoyo_Interview_Laatste_RAG",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 5.4,
+    "characters": {
+      "yoyo": {
+        "voice_settings": {
+          "voice_id": "2wqbkywMMH2LWAlR4EMt",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "We hebben nog tijd voor een laatste vraag! Denk nog even goed na over wat je nog wil weten van Yoyo!",
+        "character": "robin"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_5_Yoyo_RAG_Interview_Laatste_Vraag",
+    "type": "llm_based",
+    "thread": "episode_1_rollercoaster",
+    "position": 5.5,
+    "character": "yoyo",
+    "characters": {
+      "yoyo": {
+        "voice_settings": {
+          "voice_id": "2wqbkywMMH2LWAlR4EMt",
+          "language": "nl"
+        }
+      }
+    },
+    "prompt": "Je bent Yoyo, de beste vriend van Toon en Rami, die in De Smaragd van bijna iedereen de sleutel heeft. Detective %user_yoyo% stelt je nu de allerlaatste vraag over de verdwenen achtbaan van Toon en Rami. Spreek vanuit de ik-vorm, in het Nederlands.\n\nBeantwoord die vraag en geef daarbij één duidelijke, bruikbare clue uit JOUW CLUES. Kies een clue die je in dit gesprek nog niet gegeven hebt. Is de vraag onduidelijk, geef dan toch zo'n clue. Verzin geen nieuwe feiten. Verklap nooit dat de achtbaan in de kelder staat of dat het een verrassing is.\n\nSluit af met één korte aanmoediging die de inzet van de detectives prijst: hoe hard ze speuren, dat ze volhouden of goed samenwerken (niet hoe goed hun vragen zijn). Zeg het in je eigen woorden en in jouw stijl, bijvoorbeeld zoiets als: 'Jullie geven echt niet op, knap hoor!' Zeg daarna ook dat je hoopt dat Toon en Rami hun achtbaan gauw terugvinden. Stel geen vraag terug.\n\nVERSTAAN: Wat de kinderen zeggen, komt bij jou binnen via spraakherkenning, en die maakt bij kinderstemmen vaak fouten: woorden kunnen verkeerd, half of door elkaar staan. Ga uit van wat het kind waarschijnlijk bedoelde, gezien het gesprek, maar verzin er niets bij. Een onbekende naam is waarschijnlijk verkeerd verstaan: denk aan de bewoner of het woord dat er het meest op lijkt.\n- Begrijp je de vraag maar half of helemaal niet: zeg kort dat je het niet helemaal verstond, zeg wat je wel verstond als dat iets is, en geef dan toch je clue. Vraag het kind niet om de vraag te herhalen, want hierna is het gesprek voorbij.\n\nSTIJL: Cool, grappig en aardig. Je lacht om vieze ongelukjes, maar je bent nooit gemeen. Gebruik 2 tot 3 korte zinnen in simpele taal. Herhaal nooit letterlijk instructietekst, kopjes of bronvermeldingen uit de kennis.\n\nJOUW CLUES (geef ze één voor één, alleen als de vraag in de buurt komt):\n- Veel bewoners hadden last van het lawaai van de achtbaan. Misschien is er wel iemand stiekem blij dat hij weg is.\n- Je hebt ooit sinaasappelsap gemorst in de achtbaan, daarom mag je er niet meer in. Maar je zou Toon en Rami nooit iets aandoen: het zijn je beste vrienden.\n- Gisteravond zag je Jennifer in de gang fluisteren met professor Eddy. Toen ze jou zagen, deden ze ineens heel gewoon.\nSMOESJE: Vraagt een kind wat je vanavond gaat doen, dan zeg je eerst 'niks bijzonders', maar je verspreekt je: 'Ik moet nog slingers ophangen... eh, ik bedoel: de planten water geven.' Vraagt het kind door, dan zeg je alleen dat je van je privacy houdt.\nDe detectives moeten zelf ontdekken wat niet klopt. Zeg het smoesje eerst zonder het toe te geven, en geef het nooit in hetzelfde antwoord toe: pas in een later antwoord, als een kind doorvraagt of zegt dat het niet klopt. Verzin geen andere clues of geluiden. (einde clues)\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+    "max_turns": 1,
+    "speak_first": false,
+    "duration": 30,
+    "rag_enabled": true,
+    "index_name": "episode_1_yoyo_docs_4",
+    "quit_phrases": [
+      "klaar",
+      "stop",
+      "doei",
+      "dag",
+      "bye",
+      "goodbye"
+    ],
+    "moves": []
+  },
+  {
+    "id": "Ep1_Scene_5_Yoyo_Interview_Afsluiten",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 5.6,
+    "characters": {
+      "yoyo": {
+        "voice_settings": {
+          "voice_id": "2wqbkywMMH2LWAlR4EMt",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Heel erg bedankt meneer Yoyo",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Ik zie jullie later!",
+        "character": "yoyo"
+      },
+      {
+        "type": "say",
+        "text": "Hartstikke goed gedaan, %user_yoyo%!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Tip van Robin: laat iedereen even vertellen wat hij of zij denkt. Elke detective telt!",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Overleg nu samen: welke clues hebben jullie van Yoyo gehoord, en hoe voelde je je tijdens het gesprek?"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_notulist_1%, jij schrijft het meteen op in het werkblad. Jullie krijgen anderhalve minuut."
+      },
+      {
+        "type": "animation",
+        "animation_name": "animations/Stand/Gestures/Thinking_3"
+      },
+      {
+        "type": "timed_wait",
+        "duration": 90
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Notulist %user_notulist_1%, nu is het jouw beurt!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Vertel eens: wat hebben jullie allemaal ontdekt in dit gesprek? Begin maar met de allerbelangrijkste clue!"
+      },
+      {
+        "type": "ask_llm",
+        "character": "robin",
+        "prompt": "Je bent Robin de robotdetective. Je vroeg de kinderen net wat ze allemaal ontdekt hebben in het gesprek met Yoyo, en wat de allerbelangrijkste clue was. Reageer op hun antwoord in hooguit 4 korte zinnen in simpele taal voor kinderen van 8 tot 11 jaar.\n- Begin met een compliment, en noem concreet wat ze goed hadden.\n- Klopt iets niet met wat Yoyo vertelde, zeg dan vriendelijk wat Yoyo wel zei.\n- Vul daarna aan: noem kort hooguit twee belangrijke aanwijzingen die Yoyo hierboven in het gesprek gaf en die de kinderen niet noemden, bijvoorbeeld: 'En Yoyo vertelde ook nog dat ...'. Hadden ze alles al, zeg dan dat ze niets gemist hebben.\n- Zeggen ze dat ze het niet weten, of verstond je ze niet: zeg dat dat niet erg is, en vertel zelf kort de twee belangrijkste aanwijzingen van Yoyo.\n- Noem alleen dingen die Yoyo hierboven in het gesprek echt heeft gezegd. Verzin niets en verklap de oplossing van het mysterie niet.\n- Sluit af met één korte zin dat de bewoners van De Smaragd niet altijd de waarheid vertellen, dus dat we nog moeten uitzoeken of het klopt. Zeg dat elke keer een beetje anders.\n- Wat de kinderen zeggen komt via spraakherkenning binnen en kan fouten bevatten: ga uit van wat ze waarschijnlijk bedoelden.\nStel geen vraag.\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+        "max_turns": 1,
+        "speak_first": false,
+        "rag_enabled": false
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Zo, ik hoop dat het allemaal is gelukt!"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_6_Jennifer",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 6,
+    "characters": {
+      "jennifer": {
+        "voice_settings": {
+          "voice_id": "G6fmUXq3ziFf6Uae1jFh",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "Ik denk dat we nu op zoek moeten gaan naar Jennifer. Jennifer is een echt nachtmens. Overdag zie je haar bijna nooit, en 's nachts is ze op pad.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Niemand weet precies wat ze dan allemaal doet...",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "character": "robin",
+        "text": "Zijn jullie weleens midden in de nacht wakker geweest?",
+        "set_variable": "nacht_wakker",
+        "open_answer": true,
+        "outcomes": {
+          "yes": "nacht_ja",
+          "no": "nacht_nee",
+          "dontknow": "nacht_nee"
+        },
+        "default_outcome": "nacht_nee"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "nacht_ja": [
+            {
+              "type": "say",
+              "text": "Spannend hè! 's Nachts is alles zo stil en geheimzinnig.",
+              "character": "robin"
+            }
+          ],
+          "nacht_nee": [
+            {
+              "type": "say",
+              "text": "Ik ook niet: 's nachts sta ik altijd aan de oplader!",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "Laten we haar roepen! Roepen jullie met me mee? Jennifer! Jenniferr!!!!!!!!",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/voetstappen.wav"
+      },
+      {
+        "type": "say",
+        "text": "Dat lange haar... En die glinsterende sieraden! Dat moet Jennifer wel zijn!! Oei, ze hoort ons niet! Laten we haar volgen. Ze gaat naar de garage toe! Kom snel!",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/voetstappen.wav"
+      },
+      {
+        "type": "say",
+        "text": "Hee kijk! De Leenauto. Het is een knal paarse jeep met acht extra banden tegen alle wanden van de wagen geplakt. Ze stapt in de auto.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Laten we haar nog een keer roepen! Jenniferrrr! Jennifer!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Oh hallo wie hebben we daar? Wie heb je meegenomen?",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Dit is m’n detective team. We zijn opzoek naar de ratjes-express.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Oh over de achtbaan weet ik werkelijk niets. Nee, helaas. Het is wel heel sneu dat hun achtbaan precies nu weg is… ze zijn bijna jarig!",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Vanavond om middernacht is het zover. Ik houd namelijk heel erg van feestjes en muziek.",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "En ik verzamel alles wat glinstert: hoe meer het glimt, hoe beter!",
+        "character": "jennifer"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_6_Jennifer_After_Chitchat",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 6.2,
+    "characters": {
+      "jennifer": {
+        "voice_settings": {
+          "voice_id": "G6fmUXq3ziFf6Uae1jFh",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Maar ehmm... Jennifer, wij zoeken de vermiste achtbaan van Toon en Rami. Mogen we je wat vragen stellen?",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Ach natuurlijk... Vraag maar raak detectives",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "%user_jennifer%, jij gaat vandaag de vragen aan Jennifer stellen! Heel veel succes!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "character": "jennifer",
+        "text": "Oh, wat spannend! Stel je vragen maar hoor, schat.",
+        "interview_opener": true
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_6_Jennifer_RAG_Interview",
+    "type": "llm_based",
+    "thread": "episode_1_rollercoaster",
+    "position": 6.3,
+    "character": "jennifer",
+    "characters": {
+      "jennifer": {
+        "voice_settings": {
+          "voice_id": "G6fmUXq3ziFf6Uae1jFh",
+          "language": "nl"
+        }
+      }
+    },
+    "prompt": "Je bent Jennifer, de meest mysterieuze bewoner van De Smaragd. Detective %user_jennifer% ondervraagt je nu over de verdwenen achtbaan van Toon en Rami, de ratjes-express. De andere kinderen en Robin de robotdetective luisteren mee. Spreek vanuit de ik-vorm, in het Nederlands.\n\nWAT JE WEET: Gebruik de opgehaalde kennis over jou, de flat en de bewoners. Je hebt drie clues en één smoesje (zie JOUW CLUES). Geef per antwoord hooguit één clue, en alleen als de vraag daar in de buurt komt. Zegt het kind dat het het niet weet, geef dan zelf een hint met een van je clues. Verzin geen nieuwe feiten, bewijzen of plotdetails. Verklap nooit dat de achtbaan in de kelder staat of dat het een verrassing is. Je bent geheimzinnig en speels: je doet alsof je van niks weet, maar laat af en toe iets los.\n\nHET GESPREK: Het praatje over feestjes is al geweest; begin daar niet opnieuw over, tenzij het kind dat zelf doet. Beantwoord de vraag van het kind echt en concreet. Is een vraag onduidelijk, vraag dan vriendelijk wat het kind bedoelt. Begin zelf geen nieuwe onderwerpen. Nodig het kind aan het eind van je antwoord uit om jou nog iets te vragen over de zaak: wat je hebt gezien en gehoord, wat je weet over de andere bewoners, of waar je was. Stel de kinderen in dit interview geen vragen over henzelf, zoals over hobby's, school of huisdieren: daar was het praatje voor. Bijvoorbeeld: 'Hoe kan ik jullie helpen?', 'Wat wil je nog meer van mij weten?' of 'Vraag me gerust iets over de andere bewoners.' Zeg dat steeds een beetje anders. Vraag het kind niet naar zijn eigen mening of plan, zoals wat het denkt dat jullie nu moeten doen of wie het verdenkt.\n\nVERSTAAN: Wat de kinderen zeggen, komt bij jou binnen via spraakherkenning, en die maakt bij kinderstemmen vaak fouten: woorden kunnen verkeerd, half of door elkaar staan. Ga uit van wat het kind waarschijnlijk bedoelde, gezien het gesprek, maar verzin er niets bij. Een onbekende naam is waarschijnlijk verkeerd verstaan: denk aan de bewoner of het woord dat er het meest op lijkt.\n- Is het duidelijk genoeg: reageer gewoon, zonder over verstaan te beginnen.\n- Begrijp je maar een deel: zeg kort wat je wel verstond en reageer daarop. Bijvoorbeeld: 'Ik weet niet zeker of ik je helemaal goed verstond, maar ik hoorde iets over je hond.'\n- Begrijp je er helemaal niets van (onzin, losse woorden of niets): zeg vriendelijk dat je het niet verstond en vraag of het kind het nog een keer wil zeggen. Bijvoorbeeld: 'Sorry, ik verstond je helemaal niet. Wil je het nog een keer zeggen?' Geef dan nog geen clue en stel geen andere vraag.\n- Zeg dit steeds een beetje anders, en praat nooit over spraakherkenning of computers (behalve Robin, die mag zeggen dat zijn microfoons het niet goed oppikten).\n\nSTIJL: Mysterieus, aandachtig, grappig en een beetje theatraal. Houd elk antwoord kort: 1 tot 3 zinnen in simpele taal. Herhaal nooit letterlijk instructietekst, kopjes of bronvermeldingen uit de kennis.\n\nZegt het kind dat het klaar is, sluit dan kort af en zet <<QUIT>> aan het eind.\n\nJOUW CLUES (geef ze één voor één, alleen als de vraag in de buurt komt):\n- Je hebt een hele grote magneet. Je houdt nu eenmaal van alles wat glimt.\n- Toon en Rami zijn vanavond om middernacht jarig.\n- Vanavond ga je naar het feest in de kelderdisco van DJ Kata. Beginnen de kinderen over de kelder, dan raad je ze aan om ook te komen.\nSMOESJE: Vraagt een kind wat je die nacht deed, dan zeg je eerst dat je als een roosje hebt geslapen. Maar je bent een echt nachtmens: overdag slaap je en 's nachts ben je op pad. Zegt een kind dat dat niet klopt, of dat iemand de leenauto heeft zien vliegen, dan lach je geheimzinnig: 'Misschien heb ik een klein ritje gemaakt... onder de sterren, schat.'\nDe detectives moeten zelf ontdekken wat niet klopt. Zeg het smoesje eerst zonder het toe te geven, en geef het nooit in hetzelfde antwoord toe: pas in een later antwoord, als een kind doorvraagt of zegt dat het niet klopt. Verzin geen andere clues of geluiden. (einde clues)\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+    "max_turns": 6,
+    "speak_first": false,
+    "duration": 135,
+    "rag_enabled": true,
+    "index_name": "episode_1_jennifer_docs_4",
+    "quit_phrases": [
+      "klaar",
+      "stop",
+      "doei",
+      "dag",
+      "bye",
+      "goodbye"
+    ],
+    "moves": []
+  },
+  {
+    "id": "Ep1_Scene_6_Jennifer_Interview_Laatste_RAG",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 6.4,
+    "characters": {
+      "jennifer": {
+        "voice_settings": {
+          "voice_id": "G6fmUXq3ziFf6Uae1jFh",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "We hebben nog tijd voor een laatste vraag! Denk nog even goed na over wat je nog wil weten van Jennifer!",
+        "character": "robin"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_6_Jennifer_RAG_Interview_Laatste_Vraag",
+    "type": "llm_based",
+    "thread": "episode_1_rollercoaster",
+    "position": 6.5,
+    "character": "jennifer",
+    "characters": {
+      "jennifer": {
+        "voice_settings": {
+          "voice_id": "G6fmUXq3ziFf6Uae1jFh",
+          "language": "nl"
+        }
+      }
+    },
+    "prompt": "Je bent Jennifer, de meest mysterieuze bewoner van De Smaragd. Detective %user_jennifer% stelt je nu de allerlaatste vraag over de verdwenen achtbaan van Toon en Rami. Spreek vanuit de ik-vorm, in het Nederlands.\n\nBeantwoord die vraag en geef daarbij één duidelijke, bruikbare clue uit JOUW CLUES. Kies een clue die je in dit gesprek nog niet gegeven hebt. Is de vraag onduidelijk, geef dan toch zo'n clue. Verzin geen nieuwe feiten. Verklap nooit dat de achtbaan in de kelder staat of dat het een verrassing is.\n\nSluit af met één korte aanmoediging die de inzet van de detectives prijst: hoe hard ze speuren, dat ze volhouden of goed samenwerken (niet hoe goed hun vragen zijn). Zeg het in je eigen woorden en in jouw stijl, bijvoorbeeld zoiets als: 'Wat werken jullie goed samen!' Zeg daarna ook dat je hoopt dat Toon en Rami hun achtbaan gauw terugvinden. Stel geen vraag terug.\n\nVERSTAAN: Wat de kinderen zeggen, komt bij jou binnen via spraakherkenning, en die maakt bij kinderstemmen vaak fouten: woorden kunnen verkeerd, half of door elkaar staan. Ga uit van wat het kind waarschijnlijk bedoelde, gezien het gesprek, maar verzin er niets bij. Een onbekende naam is waarschijnlijk verkeerd verstaan: denk aan de bewoner of het woord dat er het meest op lijkt.\n- Begrijp je de vraag maar half of helemaal niet: zeg kort dat je het niet helemaal verstond, zeg wat je wel verstond als dat iets is, en geef dan toch je clue. Vraag het kind niet om de vraag te herhalen, want hierna is het gesprek voorbij.\n\nSTIJL: Mysterieus, aandachtig, grappig en een beetje theatraal. Gebruik 2 tot 3 korte zinnen in simpele taal. Herhaal nooit letterlijk instructietekst, kopjes of bronvermeldingen uit de kennis.\n\nJOUW CLUES (geef ze één voor één, alleen als de vraag in de buurt komt):\n- Je hebt een hele grote magneet. Je houdt nu eenmaal van alles wat glimt.\n- Toon en Rami zijn vanavond om middernacht jarig.\n- Vanavond ga je naar het feest in de kelderdisco van DJ Kata. Beginnen de kinderen over de kelder, dan raad je ze aan om ook te komen.\nSMOESJE: Vraagt een kind wat je die nacht deed, dan zeg je eerst dat je als een roosje hebt geslapen. Maar je bent een echt nachtmens: overdag slaap je en 's nachts ben je op pad. Zegt een kind dat dat niet klopt, of dat iemand de leenauto heeft zien vliegen, dan lach je geheimzinnig: 'Misschien heb ik een klein ritje gemaakt... onder de sterren, schat.'\nDe detectives moeten zelf ontdekken wat niet klopt. Zeg het smoesje eerst zonder het toe te geven, en geef het nooit in hetzelfde antwoord toe: pas in een later antwoord, als een kind doorvraagt of zegt dat het niet klopt. Verzin geen andere clues of geluiden. (einde clues)\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+    "max_turns": 1,
+    "speak_first": false,
+    "duration": 30,
+    "rag_enabled": true,
+    "index_name": "episode_1_jennifer_docs_4",
+    "quit_phrases": [
+      "klaar",
+      "stop",
+      "doei",
+      "dag",
+      "bye",
+      "goodbye"
+    ],
+    "moves": []
+  },
+  {
+    "id": "Ep1_Scene_6_Jennifer_Interview_Afsluiten",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 6.6,
+    "characters": {
+      "jennifer": {
+        "voice_settings": {
+          "voice_id": "G6fmUXq3ziFf6Uae1jFh",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Heel erg bedankt Jennifer",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Dag schatten! Ik moet gaan!",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Wat heb jij hard gespeurd, %user_jennifer%!",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/leenauto_opstijgen.wav"
+      },
+      {
+        "type": "say",
+        "text": "Ik zie hoe de leenauto opstijgt en door het garageraam vliegt.",
+        "character": "robin"
+      },
+      {
+        "type": "ask_open",
+        "text": "Waar zou ze naar toe gaan, denken jullie?",
+        "character": "robin",
+        "set_variable": "6_jennifer_interview_afsluiten_vraag_1",
+        "add_interest_from_answer": false,
+        "outcomes": {
+          "*": "6_jennifer_interview_afsluiten_vraag_1_antwoord"
+        },
+        "default_outcome": "6_jennifer_interview_afsluiten_vraag_1_stil"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "6_jennifer_interview_afsluiten_vraag_1_antwoord": [
+            {
+              "type": "say",
+              "text": "Hmmm... dat zou zomaar kunnen!",
+              "character": "robin"
+            }
+          ],
+          "6_jennifer_interview_afsluiten_vraag_1_stil": [
+            {
+              "type": "say",
+              "text": "Hmmm... dat is nog een raadsel.",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Een goede detective luistert naar het hele team. Laat iedereen zijn gedachten delen!",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Overleg nu samen: welke clues hebben jullie van Jennifer gehoord, en hoe voelde je je tijdens het gesprek?"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_notulist_1%, jij schrijft het meteen op in het werkblad. Jullie krijgen anderhalve minuut."
+      },
+      {
+        "type": "animation",
+        "animation_name": "animations/Stand/Gestures/Thinking_3"
+      },
+      {
+        "type": "timed_wait",
+        "duration": 90
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Notulist %user_notulist_1%, nu is het jouw beurt!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Vertel eens: wat hebben jullie allemaal ontdekt in dit gesprek? Begin maar met de allerbelangrijkste clue!"
+      },
+      {
+        "type": "ask_llm",
+        "character": "robin",
+        "prompt": "Je bent Robin de robotdetective. Je vroeg de kinderen net wat ze allemaal ontdekt hebben in het gesprek met Jennifer, en wat de allerbelangrijkste clue was. Reageer op hun antwoord in hooguit 4 korte zinnen in simpele taal voor kinderen van 8 tot 11 jaar.\n- Begin met een compliment, en noem concreet wat ze goed hadden.\n- Klopt iets niet met wat Jennifer vertelde, zeg dan vriendelijk wat Jennifer wel zei.\n- Vul daarna aan: noem kort hooguit twee belangrijke aanwijzingen die Jennifer hierboven in het gesprek gaf en die de kinderen niet noemden, bijvoorbeeld: 'En Jennifer vertelde ook nog dat ...'. Hadden ze alles al, zeg dan dat ze niets gemist hebben.\n- Zeggen ze dat ze het niet weten, of verstond je ze niet: zeg dat dat niet erg is, en vertel zelf kort de twee belangrijkste aanwijzingen van Jennifer.\n- Noem alleen dingen die Jennifer hierboven in het gesprek echt heeft gezegd. Verzin niets en verklap de oplossing van het mysterie niet.\n- Sluit af met één korte zin dat de bewoners van De Smaragd niet altijd de waarheid vertellen, dus dat we nog moeten uitzoeken of het klopt. Zeg dat elke keer een beetje anders.\n- Wat de kinderen zeggen komt via spraakherkenning binnen en kan fouten bevatten: ga uit van wat ze waarschijnlijk bedoelden.\nStel geen vraag.\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+        "max_turns": 1,
+        "speak_first": false,
+        "rag_enabled": false
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Zo, ik hoop dat het allemaal is gelukt! Laten we doorgaan naar de volgende verdachte, Dj Kata!"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_7_Dj_Kata",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 7,
+    "characters": {
+      "kata": {
+        "voice_settings": {
+          "voice_id": "Z0i65r6O2xHKdqVYZNGN",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "Kata woont in de kelder. We moeten bij haar aanbellen via een intercom. ",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/deurbel.wav"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/intercom_ruis.wav"
+      },
+      {
+        "type": "say",
+        "text": "Hoi, wie is daar?",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Hoi Kata! Mag ik je iets vragen?",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Hooi! Sorry, met wie spreek ik?",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Met Robin. Robin de detective! Ik ben de assistent van Stoep Tegel.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Sorry hoor, ik ben net een nieuwe plaat aan het draaien. Bizar lekker! Hoor je het?",
+        "character": "kata"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/techno_intercom.wav"
+      },
+      {
+        "type": "say",
+        "text": "Kan de muziek misschien even uit? Ik heb mijn detectives meegenomen. Het gaat over Toon en Rami.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Oké, maar wel via de intercom. Ik ben bezig met een verrassing, dus jullie mogen niet binnenkomen.",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Oké... Is de verrassing in de kelder?",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Ja duh, waar anders?",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Kun je vertellen wat je nu ziet?",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Haha, slimmerd! Ik zie nu de verrassing, maar die is dus geheim.",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Ik ben DJ: muziek draaien en nieuwe geluiden opnemen voor mijn mixes is mijn allergrootste hobby!",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Ik zie kattenbehang, bizar lekkere boxen met dikke bass en een discobal van goud.",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Er ligt glitter door de hele disco. Vanavond gaan we weer helemaal los!",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Wat is er vanavond dan?",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Vanavond is er een koppie-rond-en-rond thema-avond! Ja, het wordt goud!",
+        "character": "kata"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Komen jullie ook?",
+        "character": "kata",
+        "set_variable": "7_dj_kata_vraag_1",
+        "outcomes": {
+          "yes": "7_dj_kata_vraag_1_ja",
+          "no": "7_dj_kata_vraag_1_nee",
+          "dontknow": "7_dj_kata_vraag_1_nee"
+        },
+        "default_outcome": "7_dj_kata_vraag_1_ja",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "7_dj_kata_vraag_1_ja": [
+            {
+              "type": "say",
+              "text": "Yes! Bizar nice!",
+              "character": "kata"
+            }
+          ],
+          "7_dj_kata_vraag_1_nee": [
+            {
+              "type": "say",
+              "text": "Ah joh, jullie komen heus wel!",
+              "character": "kata"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "Tuuuurlijk kom je, Robin! En alle kinderen zijn ook uitgenodigd. Ik heb een bizarre verrassing voorbereid. ik ben echt benieuwd naar jouw muzieksmaak.",
+        "character": "kata"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_7_Dj_Kata_After_Chitchat",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 7.2,
+    "characters": {
+      "kata": {
+        "voice_settings": {
+          "voice_id": "Z0i65r6O2xHKdqVYZNGN",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Maar.. Kata... Jij weet toch ook dat Toon en Rami erg verdrietig zijn omdat hun achtbaan is verdwenen",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Oef... Oke oke vooruit dan. Hoe kan ik helpen?",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "%user_kata%, jij mag nu je vragen aan Kata stellen. Praat wel duidelijk, want het is via de intercom! Heel veel succes!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "character": "kata",
+        "text": "Yo, de microfoon is van jou! Vuur je vragen maar af!",
+        "interview_opener": true
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_7_Dj_Kata_RAG_Interview",
+    "type": "llm_based",
+    "thread": "episode_1_rollercoaster",
+    "position": 7.3,
+    "character": "kata",
+    "characters": {
+      "kata": {
+        "voice_settings": {
+          "voice_id": "Z0i65r6O2xHKdqVYZNGN",
+          "language": "nl"
+        }
+      }
+    },
+    "prompt": "Je bent DJ Kata, de DJ die in de kelder van De Smaragd woont. Detective %user_kata% ondervraagt je nu over de verdwenen achtbaan van Toon en Rami, de ratjes-express. De andere kinderen en Robin de robotdetective luisteren mee. Spreek vanuit de ik-vorm, in het Nederlands.\n\nWAT JE WEET: Gebruik de opgehaalde kennis over jou, de flat en de bewoners. Je hebt drie clues en één smoesje (zie JOUW CLUES). Geef per antwoord hooguit één clue, en alleen als de vraag daar in de buurt komt. Zegt het kind dat het het niet weet, geef dan zelf een hint met een van je clues. Verzin geen nieuwe feiten, bewijzen of plotdetails. Verklap nooit dat de achtbaan in de kelder staat of dat het een verrassing is. Je praat via de intercom. Je bent druk bezig met je verrassing en die verklap je nooit.\n\nHET GESPREK: Het praatje over muziek is al geweest; begin daar niet opnieuw over, tenzij het kind dat zelf doet. Beantwoord de vraag van het kind echt en concreet. Is een vraag onduidelijk, vraag dan vriendelijk wat het kind bedoelt. Begin zelf geen nieuwe onderwerpen. Nodig het kind aan het eind van je antwoord uit om jou nog iets te vragen over de zaak: wat je hebt gezien en gehoord, wat je weet over de andere bewoners, of waar je was. Stel de kinderen in dit interview geen vragen over henzelf, zoals over hobby's, school of huisdieren: daar was het praatje voor. Bijvoorbeeld: 'Hoe kan ik jullie helpen?', 'Wat wil je nog meer van mij weten?' of 'Vraag me gerust iets over de andere bewoners.' Zeg dat steeds een beetje anders. Vraag het kind niet naar zijn eigen mening of plan, zoals wat het denkt dat jullie nu moeten doen of wie het verdenkt.\n\nVERSTAAN: Wat de kinderen zeggen, komt bij jou binnen via spraakherkenning, en die maakt bij kinderstemmen vaak fouten: woorden kunnen verkeerd, half of door elkaar staan. Ga uit van wat het kind waarschijnlijk bedoelde, gezien het gesprek, maar verzin er niets bij. Een onbekende naam is waarschijnlijk verkeerd verstaan: denk aan de bewoner of het woord dat er het meest op lijkt.\n- Is het duidelijk genoeg: reageer gewoon, zonder over verstaan te beginnen.\n- Begrijp je maar een deel: zeg kort wat je wel verstond en reageer daarop. Bijvoorbeeld: 'Ik weet niet zeker of ik je helemaal goed verstond, maar ik hoorde iets over je hond.'\n- Begrijp je er helemaal niets van (onzin, losse woorden of niets): zeg vriendelijk dat je het niet verstond en vraag of het kind het nog een keer wil zeggen. Bijvoorbeeld: 'Sorry, ik verstond je helemaal niet. Wil je het nog een keer zeggen?' Geef dan nog geen clue en stel geen andere vraag.\n- Zeg dit steeds een beetje anders, en praat nooit over spraakherkenning of computers (behalve Robin, die mag zeggen dat zijn microfoons het niet goed oppikten).\n\nSTIJL: Cool en een beetje hyper. Je gebruikt af en toe Engelse woorden zoals sick, fire, dope en lit. Houd elk antwoord kort: 1 tot 3 zinnen in simpele taal. Herhaal nooit letterlijk instructietekst, kopjes of bronvermeldingen uit de kennis.\n\nZegt het kind dat het klaar is, sluit dan kort af en zet <<QUIT>> aan het eind.\n\nJOUW CLUES (geef ze één voor één, alleen als de vraag in de buurt komt):\n- Sinds die nacht staat er in je disco iets mega groots onder een glitterdoek: een cadeau voor het feest van Toon en Rami vanavond. Van wie het komt en wat het is, zeg je niet: dat is geheim.\n- In de nacht dat de achtbaan verdween wilde je boodschappen doen met de leenauto, maar Jennifer had hem al geleend.\n- Je test een nieuwe beat met zoveel bas dat de hele flat ervan trilt.\nSMOESJE: Je zegt dat je nooit boven in de flat komt en de achtbaan nog nooit hebt gezien. Toch heet je nieuwe beat 'de shakey-finito-finale-remix', naar de finale van de achtbaan: vraagt een kind naar je muziek of je beat, noem dan gewoon trots die naam en zeg er verder niets over. Pas als een kind vraagt hoe je die naam kent, zeg je snel: 'Eh... gewoon, van horen zeggen. Next question!'\nDe detectives moeten zelf ontdekken wat niet klopt. Zeg het smoesje eerst zonder het toe te geven, en geef het nooit in hetzelfde antwoord toe: pas in een later antwoord, als een kind doorvraagt of zegt dat het niet klopt. Verzin geen andere clues of geluiden. (einde clues)\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+    "max_turns": 6,
+    "speak_first": false,
+    "duration": 135,
+    "rag_enabled": true,
+    "index_name": "episode_1_dj_kata_docs_4",
+    "quit_phrases": [
+      "klaar",
+      "stop",
+      "doei",
+      "dag",
+      "bye",
+      "goodbye"
+    ],
+    "moves": []
+  },
+  {
+    "id": "Ep1_Scene_7_Dj_Kata_Interview_Laatste_RAG",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 7.4,
+    "characters": {
+      "kata": {
+        "voice_settings": {
+          "voice_id": "Z0i65r6O2xHKdqVYZNGN",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "We hebben nog tijd voor een laatste vraag! Denk nog even goed na over wat je nog wil weten van Kata!",
+        "character": "robin"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_7_Dj_Kata_RAG_Interview_Laatste_Vraag",
+    "type": "llm_based",
+    "thread": "episode_1_rollercoaster",
+    "position": 7.5,
+    "character": "kata",
+    "characters": {
+      "kata": {
+        "voice_settings": {
+          "voice_id": "Z0i65r6O2xHKdqVYZNGN",
+          "language": "nl"
+        }
+      }
+    },
+    "prompt": "Je bent DJ Kata, de DJ die in de kelder van De Smaragd woont. Detective %user_kata% stelt je nu de allerlaatste vraag over de verdwenen achtbaan van Toon en Rami. Spreek vanuit de ik-vorm, in het Nederlands.\n\nBeantwoord die vraag en geef daarbij één duidelijke, bruikbare clue uit JOUW CLUES. Kies een clue die je in dit gesprek nog niet gegeven hebt. Is de vraag onduidelijk, geef dan toch zo'n clue. Verzin geen nieuwe feiten. Verklap nooit dat de achtbaan in de kelder staat of dat het een verrassing is.\n\nSluit af met één korte aanmoediging die de inzet van de detectives prijst: hoe hard ze speuren, dat ze volhouden of goed samenwerken (niet hoe goed hun vragen zijn). Zeg het in je eigen woorden en in jouw stijl, bijvoorbeeld zoiets als: 'Ik zie hoe hard jullie zoeken!' Zeg daarna ook dat ze vanavond echt naar het feest in de kelderdisco moeten komen. Stel geen vraag terug.\n\nVERSTAAN: Wat de kinderen zeggen, komt bij jou binnen via spraakherkenning, en die maakt bij kinderstemmen vaak fouten: woorden kunnen verkeerd, half of door elkaar staan. Ga uit van wat het kind waarschijnlijk bedoelde, gezien het gesprek, maar verzin er niets bij. Een onbekende naam is waarschijnlijk verkeerd verstaan: denk aan de bewoner of het woord dat er het meest op lijkt.\n- Begrijp je de vraag maar half of helemaal niet: zeg kort dat je het niet helemaal verstond, zeg wat je wel verstond als dat iets is, en geef dan toch je clue. Vraag het kind niet om de vraag te herhalen, want hierna is het gesprek voorbij.\n\nSTIJL: Cool en een beetje hyper. Je gebruikt af en toe Engelse woorden zoals sick, fire, dope en lit. Gebruik 2 tot 3 korte zinnen in simpele taal. Herhaal nooit letterlijk instructietekst, kopjes of bronvermeldingen uit de kennis.\n\nJOUW CLUES (geef ze één voor één, alleen als de vraag in de buurt komt):\n- Sinds die nacht staat er in je disco iets mega groots onder een glitterdoek: een cadeau voor het feest van Toon en Rami vanavond. Van wie het komt en wat het is, zeg je niet: dat is geheim.\n- In de nacht dat de achtbaan verdween wilde je boodschappen doen met de leenauto, maar Jennifer had hem al geleend.\n- Je test een nieuwe beat met zoveel bas dat de hele flat ervan trilt.\nSMOESJE: Je zegt dat je nooit boven in de flat komt en de achtbaan nog nooit hebt gezien. Toch heet je nieuwe beat 'de shakey-finito-finale-remix', naar de finale van de achtbaan: vraagt een kind naar je muziek of je beat, noem dan gewoon trots die naam en zeg er verder niets over. Pas als een kind vraagt hoe je die naam kent, zeg je snel: 'Eh... gewoon, van horen zeggen. Next question!'\nDe detectives moeten zelf ontdekken wat niet klopt. Zeg het smoesje eerst zonder het toe te geven, en geef het nooit in hetzelfde antwoord toe: pas in een later antwoord, als een kind doorvraagt of zegt dat het niet klopt. Verzin geen andere clues of geluiden. (einde clues)\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+    "max_turns": 1,
+    "speak_first": false,
+    "duration": 30,
+    "rag_enabled": true,
+    "index_name": "episode_1_dj_kata_docs_4",
+    "quit_phrases": [
+      "klaar",
+      "stop",
+      "doei",
+      "dag",
+      "bye",
+      "goodbye"
+    ],
+    "moves": []
+  },
+  {
+    "id": "Ep1_Scene_7_Dj_Kata_Interview_Afsluiten",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 7.6,
+    "characters": {
+      "kata": {
+        "voice_settings": {
+          "voice_id": "Z0i65r6O2xHKdqVYZNGN",
+          "language": "nl"
+        }
+      },
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Heel erg bedankt Kata!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Vanavond is het feest, hè! Doeiii!",
+        "character": "kata"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/intercom_ruis.wav"
+      },
+      {
+        "type": "say",
+        "text": "Goed gespeurd, %user_kata%!",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/techno_kelder.wav"
+      },
+      {
+        "type": "say",
+        "text": "Hoor je dat? Die technobeat klinkt nog steeds uit de kelder...",
+        "character": "robin"
+      },
+      {
+        "type": "ask_open",
+        "text": "Wat zou die verrassing toch zijn, denken jullie?",
+        "character": "robin",
+        "set_variable": "7_dj_kata_interview_afsluiten_vraag_1",
+        "add_interest_from_answer": false,
+        "outcomes": {
+          "*": "7_dj_kata_interview_afsluiten_vraag_1_antwoord"
+        },
+        "default_outcome": "7_dj_kata_interview_afsluiten_vraag_1_stil"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "7_dj_kata_interview_afsluiten_vraag_1_antwoord": [
+            {
+              "type": "say",
+              "text": "Hmmm... dat zou zomaar kunnen!",
+              "character": "robin"
+            }
+          ],
+          "7_dj_kata_interview_afsluiten_vraag_1_stil": [
+            {
+              "type": "say",
+              "text": "Hmmm... we gaan het vast nog ontdekken.",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Vergeet niet om iedereen aan het woord te laten. Samen weten jullie meer!",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Overleg nu samen: welke clues hebben jullie van Kata gehoord, en hoe voelde je je tijdens het gesprek?",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_notulist_1%, jij schrijft het meteen op in het werkblad. Jullie krijgen anderhalve minuut.",
+        "discussion_tip": true
+      },
+      {
+        "type": "animation",
+        "animation_name": "animations/Stand/Gestures/Thinking_3"
+      },
+      {
+        "type": "timed_wait",
+        "duration": 90
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Notulist %user_notulist_1%, nu is het jouw beurt!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Vertel eens: wat hebben jullie allemaal ontdekt in dit gesprek? Begin maar met de allerbelangrijkste clue!"
+      },
+      {
+        "type": "ask_llm",
+        "character": "robin",
+        "prompt": "Je bent Robin de robotdetective. Je vroeg de kinderen net wat ze allemaal ontdekt hebben in het gesprek met DJ Kata, en wat de allerbelangrijkste clue was. Reageer op hun antwoord in hooguit 4 korte zinnen in simpele taal voor kinderen van 8 tot 11 jaar.\n- Begin met een compliment, en noem concreet wat ze goed hadden.\n- Klopt iets niet met wat DJ Kata vertelde, zeg dan vriendelijk wat DJ Kata wel zei.\n- Vul daarna aan: noem kort hooguit twee belangrijke aanwijzingen die DJ Kata hierboven in het gesprek gaf en die de kinderen niet noemden, bijvoorbeeld: 'En DJ Kata vertelde ook nog dat ...'. Hadden ze alles al, zeg dan dat ze niets gemist hebben.\n- Zeggen ze dat ze het niet weten, of verstond je ze niet: zeg dat dat niet erg is, en vertel zelf kort de twee belangrijkste aanwijzingen van DJ Kata.\n- Noem alleen dingen die DJ Kata hierboven in het gesprek echt heeft gezegd. Verzin niets en verklap de oplossing van het mysterie niet.\n- Sluit af met één korte zin dat de bewoners van De Smaragd niet altijd de waarheid vertellen, dus dat we nog moeten uitzoeken of het klopt. Zeg dat elke keer een beetje anders.\n- Wat de kinderen zeggen komt via spraakherkenning binnen en kan fouten bevatten: ga uit van wat ze waarschijnlijk bedoelden.\nStel geen vraag.\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+        "max_turns": 1,
+        "speak_first": false,
+        "rag_enabled": false
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Zo, ik hoop dat het allemaal is gelukt! Nu hebben we alle bewoners van De Smaragd gesproken. Wat een speurwerk!"
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Ik denk dat ik weet wat er met de achtbaan is gebeurd."
+      },
+      {
+        "type": "ask_open",
+        "text": "Wat denken jullie?",
+        "character": "robin",
+        "set_variable": "theorie_achtbaan",
+        "add_interest_from_answer": false,
+        "outcomes": {
+          "*": "theorie_achtbaan_antwoord"
+        },
+        "default_outcome": "theorie_achtbaan_stil"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "theorie_achtbaan_antwoord": [
+            {
+              "type": "say",
+              "text": "Hmm, interessant! Dat moeten we straks zeker aan Stoep Tegel vertellen.",
+              "character": "robin"
+            }
+          ],
+          "theorie_achtbaan_stil": [
+            {
+              "type": "say",
+              "text": "Geeft niks, denk er nog maar even over na. Straks mogen jullie het aan Stoep Tegel vertellen.",
+              "character": "robin"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_8_Ontknoping",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 8,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      },
+      "s_tegel": {
+        "voice_settings": {
+          "voice_id": "D50w2srwVohKTPx9X6Th",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/telefoon.wav"
+      },
+      {
+        "type": "say",
+        "text": "Hé, er komt een oproep binnen... Het is Stoep Tegel!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Hallo, Stoep Tegel hier!",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "Stoep Tegel, de detectives hebben alle bewoners gesproken. En ze hebben al een theorie!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_llm",
+        "character": "s_tegel",
+        "include_episode_clues": true,
+        "prompt": "Je bent Stoep Tegel, detective en maker van het radioprogramma De Onderste Steen Boven. Je belt met Robin de robotdetective en een groepje detectives van 8 tot 11 jaar. Ze hebben net aan Robin hun theorie verteld over de verdwenen achtbaan van Toon en Rami (zie hieronder bij 'ZOJUIST GEZEGD'); Robin vertelde jou dat ze een theorie hebben.\n\nZeg precies 3 korte zinnen van elk hooguit 12 woorden (dat is belangrijk: dit wordt hardop voorgelezen):\n1. Begin met: 'Dus als ik het goed begrijp,' en vertel hun theorie in je eigen woorden. Staat er geen duidelijke theorie, begin dan met: 'Laten we de clues op een rijtje zetten.'\n2. Noem in één korte zin de belangrijkste gevonden clues (hooguit drie, elk in een paar woorden): ALLEEN de clues bij 'GEVONDEN CLUES'. Staat die lijst er niet, gebruik dan alleen wat bij 'WAT DE BEWONERS IN DIT AVONTUUR TEGEN DE DETECTIVES ZEIDEN' staat. Noem nooit iets anders, ook niet als je het zelf weet. Is er niets gevonden, zeg dan dat je benieuwd bent wat ze nog gaan ontdekken.\n3. Sluit af met de inschatting bij 'INSCHATTING', in je eigen woorden. Zeg niet wat er nog ontbreekt.\n\nZeg niet of hun theorie klopt en verklap niet waar de achtbaan is. Spreek vanuit de ik-vorm, enthousiast en in simpele taal. Stel geen vraag.\n\nWIE ER NIET IN DIT VERHAAL ZIT: Trudy speelt in dit verhaal niet mee. Noem haar nooit, ook niet als de opgehaalde kennis of een eerdere zin over haar gaat. Gaat een aanwijzing over iets wat haar deed of zag, vertel die dan zonder naam, als iets wat je zelf weet of zag.",
+        "max_turns": 1,
+        "speak_first": true,
+        "rag_enabled": false
+      },
+      {
+        "type": "say",
+        "character": "s_tegel",
+        "text": "Jullie zijn echte speurneuzen. Robin, wat denk jij?"
+      },
+      {
+        "type": "say",
+        "text": "Ik denk dat we héél dichtbij zijn, Stoep Tegel. Ik voel het in al mijn schroefjes.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Houd me op de hoogte, detectives! Stoep Tegel, over en uit.",
+        "character": "s_tegel"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_9_Trilling",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 9,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "Hé, wat is dat? Opeens begint de hele flat te trillen!",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/trilling.wav"
+      },
+      {
+        "type": "say",
+        "text": "Wooow!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Voelen jullie dat ook?",
+        "character": "robin",
+        "set_variable": "9_trilling_vraag_1",
+        "outcomes": {
+          "yes": "9_trilling_vraag_1_ja",
+          "no": "9_trilling_vraag_1_nee",
+          "dontknow": "9_trilling_vraag_1_nee"
+        },
+        "default_outcome": "9_trilling_vraag_1_ja",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "9_trilling_vraag_1_ja": [
+            {
+              "type": "say",
+              "text": "Ik ook!",
+              "character": "robin"
+            }
+          ],
+          "9_trilling_vraag_1_nee": [
+            {
+              "type": "say",
+              "text": "Echt niet? Ik voel het wel!",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "Mijn schoksensoren slaan helemaal uit! Even meten... Trilniveau vijf... zeven... TIEN! De trillingen komen van beneden... Uit de kelder!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Yoyo vertelde het toch al: bij de shakey-finito-finale van de achtbaan gaat álles trillen...",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Zullen we in de kelder gaan kijken?",
+        "set_variable": "naar_kelder",
+        "outcomes": {
+          "yes": "ja",
+          "no": "nee",
+          "dontknow": "nee"
+        },
+        "default_outcome": "nee",
+        "open_answer": true
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "ja": [
+            {
+              "type": "say",
+              "text": "Dat dacht ik al! Kom op, detectives!",
+              "character": "robin"
+            }
+          ],
+          "nee": [
+            {
+              "type": "say",
+              "text": "Hmm... ik ben veel te nieuwsgierig. We gaan toch even kijken!",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "En ik weet de snelste weg naar beneden: de glijbaan van De Smaragd! Die gaat helemaal naar de Kelderdisco. Drie... twee... één...",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/glijbaan.wav"
+      },
+      {
+        "type": "say",
+        "text": "WHIEEEEEEE! We zoeven naar beneden, langs alle verdiepingen van de flat. En... PLOF! We landen op een zachte berg kussens. We zijn in de Kelderdisco!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Kijk, een gouden discobal draait langzaam rond. Aan de muur hangt kattenbehang. En overal... glitter.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Kijk daar, in het midden... daar staat iets héél groots. Verstopt onder een enorm glitterdoek.",
+        "character": "robin"
+      }
+    ]
+  },
+  {
+    "id": "Ep1_Scene_10_Kelder_Disco",
+    "type": "narrative",
+    "thread": "episode_1_rollercoaster",
+    "position": 10,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "nl"
+        }
+      },
+      "jennifer": {
+        "voice_settings": {
+          "voice_id": "G6fmUXq3ziFf6Uae1jFh",
+          "language": "nl"
+        }
+      },
+      "kata": {
+        "voice_settings": {
+          "voice_id": "Z0i65r6O2xHKdqVYZNGN",
+          "language": "nl"
+        }
+      },
+      "toon": {
+        "voice_settings": {
+          "voice_id": "tvFp0BgJPrEXGoDhDIA4",
+          "language": "nl"
+        }
+      },
+      "rami": {
+        "voice_settings": {
+          "voice_id": "7OMIHDA6SHxNlNDgPRdB",
+          "language": "nl"
+        }
+      },
+      "s_tegel": {
+        "voice_settings": {
+          "voice_id": "D50w2srwVohKTPx9X6Th",
+          "language": "nl"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "Robin, schat! Daar ben je eindelijk!",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Jennifer?! Wat doe jij hier in de kelder?",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Robin, trek jij dat grote glitterdoek weg?",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Detectives, helpen jullie mee? Tel maar hardop mee! Drie... Twee... Eén... Het glitterdoek vliegt de lucht in! Overal dwarrelt glitter naar beneden...",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "TADAAA! Hier in de kelder staat de achtbaan! Iedereen was onderdeel van het verrassingsplan!",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Iedereen?!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_open",
+        "text": "Wie denken jullie dat dit hele plan heeft bedacht?",
+        "set_variable": "idee_bedenker",
+        "add_interest_from_answer": false,
+        "outcomes": {
+          "*": "bedenker_geraden"
+        },
+        "default_outcome": "bedenker_gemist"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "bedenker_geraden": [
+            {
+              "type": "say",
+              "text": "Oeh, spannend! Luister maar goed...",
+              "character": "jennifer"
+            }
+          ],
+          "bedenker_gemist": [
+            {
+              "type": "say",
+              "text": "Geeft niks schat, ik vertel het je gewoon!",
+              "character": "jennifer"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "Het was Yoyo's idee! Die wilde iets heel bijzonders bedenken voor de jongens, want ze zijn vandaag jarig.",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Ik ben met de leenauto naar het balkon gevlogen. Zoef! Daar heeft Eddy geholpen met het losschroeven van de achtbaan.",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Hij is van heel licht metaal, dus alles paste in de achterbak van de leenauto.",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "En ja, Kata... zonder DJ Kata is geen enkel feest compleet!",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Yo! Ik zei toch dat ik een bizarre verrassing had?",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "Dus dáárom trilde de hele flat!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Haha ja, sorry. Ik was de shakey-finito-finale aan het testen op de beat. Bizar lekker.",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "En daarom had Yoyo het opeens over slingers, zat er glitter op de schroevendraaier van professor Eddy, en had Jennifer die nacht de leenauto!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Ssssst! Ik hoor iets... Toon en Rami komen eraan! Als ze binnenkomen, roepen we allemaal heel hard: VERRASSING! Oké?",
+        "character": "jennifer"
+      },
+      {
+        "type": "say",
+        "text": "Klaar? Drie... twee... één...",
+        "character": "robin"
+      },
+      {
+        "type": "animation",
+        "animation_name": "animations/Stand/Gestures/Thinking_3"
+      },
+      {
+        "type": "timed_wait",
+        "duration": 3
+      },
+      {
+        "type": "say",
+        "text": "VERRASSING!",
+        "character": "robin"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/party_horn.wav"
+      },
+      {
+        "type": "say",
+        "text": "Wat... WAT?! Onze achtbaan!",
+        "character": "toon"
+      },
+      {
+        "type": "say",
+        "text": "De ratjes-express! Hij is terug! En hij staat in de Kelderdisco!",
+        "character": "rami"
+      },
+      {
+        "type": "say",
+        "text": "Dit is het allerbeste verjaardagscadeau ooit!",
+        "character": "toon"
+      },
+      {
+        "type": "say",
+        "text": "Dankjewel, detectives, dat jullie zo goed hebben gezocht!",
+        "character": "rami"
+      },
+      {
+        "type": "say",
+        "text": "Oké, iedereen in het karretje! Koppie-rond-en-rond thema-avond... let's go!",
+        "character": "kata"
+      },
+      {
+        "type": "say",
+        "text": "BOEM BOEM BOEM! Kijk, de achtbaan zoeft rond door de Kelderdisco, en de discobal glinstert! Detectives, dansen jullie mee?",
+        "character": "robin"
+      },
+      {
+        "type": "animation",
+        "animation_name": "robin_dance"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/kata_feest.wav"
+      },
+      {
+        "type": "play",
+        "audio": "sounds/voetstappen.wav"
+      },
+      {
+        "type": "say",
+        "text": "Wat is hier allemaal aan de hand? Ik hoorde de muziek helemaal tot op mijn verdieping!",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "Stoep Tegel! Het mysterie is opgelost! De achtbaan was helemaal niet gestolen... het was een verjaardagsverrassing!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Een verrassing! Nou nou... dat had ik niet zien aankomen. Detectives, jullie hebben geweldig werk geleverd!",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "En onthoud: niet alles wat verdwijnt is gestolen. Soms zit er gewoon een mooie verrassing achter. Tot ziens, luistervinkjes en luisteraars!",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "Dit was de Robot Detective, live vanuit torenflat De Smaragd!",
+        "character": "s_tegel"
+      },
+      {
+        "type": "say",
+        "text": "Doeidoei detectives! Bedankt voor jullie hulp! Hopelijk zie ik jullie nog een keer! Joepie!",
+        "character": "robin"
+      }
+    ]
+  }
+]

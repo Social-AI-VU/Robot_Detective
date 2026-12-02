@@ -46,3 +46,9 @@ demos/nardial/tts_cache/*
 # Ignore local_test_sync_folder
 demos/desktop/local_test_sync_folder
 
+
+# Research session logs (children's speech, pseudonymized): never commit
+logs/sessions/
+logs/clues_found.jsonl
+participants/
+RobotDetectiveEpisodeScripts/participants/

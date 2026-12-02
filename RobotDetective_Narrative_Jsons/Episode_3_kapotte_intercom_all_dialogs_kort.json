@@ -638,12 +638,20 @@
       {
         "type": "say",
         "character": "robin",
-        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Kata gehoord, en hoe voelde je je tijdens het gesprek?"
+        "text": "Denk eraan: vraag ook aan wie nog niks heeft gezegd wat die ervan vindt.",
+        "discussion_tip": true
       },
       {
         "type": "say",
         "character": "robin",
-        "text": "Jullie krijgen twee minuten."
+        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Kata gehoord, en hoe voelde je je tijdens het gesprek?",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Jullie krijgen twee minuten.",
+        "discussion_tip": true
       },
       {
         "type": "animation",
@@ -994,12 +1002,20 @@
       {
         "type": "say",
         "character": "robin",
-        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Trudy gehoord, en hoe voelde je je tijdens het gesprek?"
+        "text": "Tip: begin eens bij iemand die nog niet aan het woord is geweest.",
+        "discussion_tip": true
       },
       {
         "type": "say",
         "character": "robin",
-        "text": "Jullie krijgen twee minuten."
+        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Trudy gehoord, en hoe voelde je je tijdens het gesprek?",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Jullie krijgen twee minuten.",
+        "discussion_tip": true
       },
       {
         "type": "animation",
@@ -1385,12 +1401,20 @@
       {
         "type": "say",
         "character": "robin",
-        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Heike gehoord, en hoe voelde je je tijdens het gesprek?"
+        "text": "Tip van Robin: laat iedereen even vertellen wat hij of zij denkt. Elke detective telt!",
+        "discussion_tip": true
       },
       {
         "type": "say",
         "character": "robin",
-        "text": "Jullie krijgen twee minuten."
+        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Heike gehoord, en hoe voelde je je tijdens het gesprek?",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Jullie krijgen twee minuten.",
+        "discussion_tip": true
       },
       {
         "type": "animation",
@@ -1909,12 +1933,20 @@
       {
         "type": "say",
         "character": "robin",
-        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Shukri gehoord, en hoe voelde je je tijdens het gesprek?"
+        "text": "Een goede detective luistert naar het hele team. Laat iedereen zijn gedachten delen!",
+        "discussion_tip": true
       },
       {
         "type": "say",
         "character": "robin",
-        "text": "Jullie krijgen twee minuten."
+        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Shukri gehoord, en hoe voelde je je tijdens het gesprek?",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "Jullie krijgen twee minuten.",
+        "discussion_tip": true
       },
       {
         "type": "animation",
@@ -2236,18 +2268,18 @@
     "moves": [
       {
         "type": "say",
-        "text": "Heel erg bedankt, Stoep Tegel! Goed volgehouden, %user_s_tegel%!",
+        "text": "Heel erg bedankt, Stoep Tegel! Goed volgehouden, %user_s_tegel%! Vergeet niet om iedereen aan het woord te laten. Samen weten jullie meer!",
         "character": "robin"
       },
       {
         "type": "say",
-        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Stoep Tegel gehoord, en hoe voelde je je tijdens het gesprek?",
-        "character": "robin"
+        "character": "robin",
+        "text": "Overleg nu samen en schrijf meteen in jullie werkblad: welke clues hebben jullie van Stoep Tegel gehoord, en hoe voelde je je tijdens het gesprek?"
       },
       {
         "type": "say",
-        "text": "Jullie krijgen twee minuten.",
-        "character": "robin"
+        "character": "robin",
+        "text": "Jullie krijgen twee minuten."
       },
       {
         "type": "animation",

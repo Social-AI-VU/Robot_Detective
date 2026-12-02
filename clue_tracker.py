@@ -38,9 +38,20 @@ def _character_key(folder_name: str) -> str:
     return {"dj_kata": "kata"}.get(key, key)
 
 
+def _episode_dirs(episode: int):
+    """The knowledge folder of the version being played (EPISODE_VERSION 3 or 4 have their own copy, with
+    rewritten clues), else the full version's folder."""
+    version = os.getenv("EPISODE_VERSION", "").strip()
+    if version in ("3", "4"):
+        own = list(DATA_DIR.glob(f"Episode_{episode}_Detective_[Dd]ata_{version}"))
+        if own:
+            return own
+    return list(DATA_DIR.glob(f"Episode_{episode}_Detective_[Dd]ata"))
+
+
 def clues_for(episode: int, character: str) -> dict[int, str]:
     """{clue number: clue text} for this character in this episode, read from the knowledge files."""
-    for episode_dir in DATA_DIR.glob(f"Episode_{episode}_Detective_[Dd]ata"):
+    for episode_dir in _episode_dirs(episode):
         for folder in episode_dir.iterdir():
             if folder.is_dir() and _character_key(folder.name) == character:
                 clues = {}
@@ -78,7 +89,7 @@ def _parse_numbers(text: str, valid) -> set[int]:
     return {int(n) for n in numbers if str(n).isdigit() and int(n) in valid}
 
 
-async def _check(agent, episode: int, character: str, name: str, lines: list[str]) -> None:
+async def _check(agent, episode: int, character: str, name: str, lines: list[str], where=(None, None)) -> None:
     clues = clues_for(episode, character)
     if not clues:
         return
@@ -93,6 +104,12 @@ async def _check(agent, episode: int, character: str, name: str, lines: list[str
         f'Antwoord alleen met JSON, zo: {{"gevonden": [1, 3]}} (een lege lijst als er geen clue verteld is).'
     )
     try:
+        import session_log
+
+        session_log.llm_purpose.set("clue_check")
+    except Exception:
+        session_log = None
+    try:
         reply = await agent.ask_llm(user_prompt="Welke clues zijn verteld?", context_messages=[], system_prompt=prompt)
     except Exception as exc:
         print("[CLUES] check for {} failed: {}".format(name, exc))
@@ -102,6 +119,9 @@ async def _check(agent, episode: int, character: str, name: str, lines: list[str
     total = len(clues)
     print("[CLUES] {}: {}/{} ({})".format(name, len(_found[character]), total,
                                          ", ".join(map(str, sorted(_found[character]))) or "none"), flush=True)
+    if session_log is not None:
+        session_log.log("clue_count", scene=where[0], step=where[1], character=character, found_this_conversation=sorted(found),
+                        found_so_far=sorted(_found[character]), total=total)
     _log({"episode": episode, "character": character, "found": sorted(_found[character]), "total": total,
           "found_this_check": sorted(found), "clues": {str(n): t for n, t in sorted(clues.items())}})
 
@@ -113,11 +133,17 @@ def check_in_background(agent, dialog_id: str, character: str, name: str, lines:
         return
     _met[character] = (episode, name)
     previous = _pending.get(character)
+    try:
+        import session_log
+
+        where = session_log.current()  # the scene of the conversation (the check finishes later)
+    except Exception:
+        where = (None, None)
 
     async def run():
         if previous is not None:
             await previous  # checks of one character run in order, so the latest one counts
-        await _check(agent, episode, character, name, lines)
+        await _check(agent, episode, character, name, lines, where)
 
     _pending[character] = asyncio.ensure_future(run())
 
@@ -140,6 +166,19 @@ async def summary(wait_seconds: float = 20.0) -> dict:
         _log({"summary": True, "found": found, "total": total, "per_character": per_character})
         print("[CLUES] total: {}/{} clues discovered".format(found, total), flush=True)
     return result
+
+
+def smoesje_for(episode: int, character: str) -> str:
+    """The text under '## Smoesje' in this character's knowledge files ('' if there is none)."""
+    for episode_dir in _episode_dirs(episode):
+        for folder in episode_dir.iterdir():
+            if folder.is_dir() and _character_key(folder.name) == character:
+                for path in sorted(folder.glob("*.txt")):
+                    text = path.read_text(encoding="utf-8", errors="replace")
+                    match = re.search(r"^#+\s*Smoesje\s*$(.*?)(?=^#+\s|\Z)", text, re.M | re.S | re.I)
+                    if match and match.group(1).strip():
+                        return " ".join(line.strip(" -*") for line in match.group(1).splitlines() if line.strip())
+    return ""
 
 
 def estimate(found: int, total: int) -> str:

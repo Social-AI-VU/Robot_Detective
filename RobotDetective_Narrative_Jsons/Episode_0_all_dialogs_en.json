@@ -1,0 +1,496 @@
+[
+  {
+    "id": "Ep0_Scene_1_Intro",
+    "type": "narrative",
+    "thread": "episode_0_tutorial",
+    "position": 1,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "en"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "say",
+        "text": "Hi!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Phew, just letting my motors warm up.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Oh, before I forget: when you hear a beep and my eyes turn green, it is your turn to talk!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_open",
+        "text": "Do you know where I have woken up this time?",
+        "set_variable": "wake_location",
+        "add_interest_from_answer": false,
+        "outcomes": {
+          "*": "has_answer"
+        },
+        "default_outcome": "no_answer"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "has_answer": [
+            {
+              "type": "say",
+              "text": "Huh, I have never heard of that place! How exciting.",
+              "character": "robin"
+            }
+          ],
+          "no_answer": [
+            {
+              "type": "say",
+              "text": "I feel like I slept in a suitcase last night…",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ask_open",
+        "text": "And I see lots of new faces! Who are you all?",
+        "set_variable": "user_intro",
+        "add_interest_from_answer": true,
+        "outcomes": {
+          "*": "has_answer"
+        },
+        "default_outcome": "no_answer"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "has_answer": [
+            {
+              "type": "say",
+              "text": "Okay, okay, okay, nice to meet you!",
+              "character": "robin"
+            }
+          ],
+          "no_answer": [
+            {
+              "type": "say",
+              "text": "Yes, I am just as surprised as you are!",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "My name is Robin, and I am a robot detective.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Two years ago, I was rescued from a big pile of rubbish.",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "People often say that is a bit gross. Do you think so too?",
+        "set_variable": "think_dirty",
+        "outcomes": {
+          "yes": "ja",
+          "dontknow": "nee"
+        },
+        "default_outcome": "nee"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "ja": [
+            {
+              "type": "say",
+              "text": "Oops! Well, I have been cleaned up completely since then. I hope I do not smell anymore!",
+              "character": "robin"
+            }
+          ],
+          "nee": [
+            {
+              "type": "say",
+              "text": "Great! Luckily, children usually understand me. A little bit gross is okay, right?",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "Anyway, my best friend Stoep Tegel found me.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "I was lying in a thousand different pieces, like a gigantic puzzle.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "But she is so clever, she put me back together in no time!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Say, are you good at solving puzzles too?",
+        "set_variable": "good_at_puzzles",
+        "outcomes": {
+          "yes": "ja",
+          "dontknow": "ja"
+        },
+        "default_outcome": "ja"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "ja": [
+            {
+              "type": "say",
+              "text": "Super!",
+              "character": "robin"
+            }
+          ],
+          "nee": [
+            {
+              "type": "say",
+              "text": "Aha, but maybe you can still help me!",
+              "character": "robin"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "Ep0_Scene_2_Smaragd_Flat",
+    "type": "narrative",
+    "thread": "episode_0_tutorial",
+    "position": 2,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "en"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "You see, I have a few big mysteries to solve.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "I live in a very special block of flats called ‘The Emerald’.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "And what is special about this building is that lots of strange things happen there!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "There is always something going on in this building!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Things are always going missing, like Granny Hazel’s fat cat.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "And sometimes strange things turn up, like slippery purple slippers!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Lots of special people live in the building, and soon I will act them out for you!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Watch closely: when I act out someone else, my eyes change colour. Are my eyes blue? Then it is me, Robin, talking!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Stoep Tegel and I often go investigating together.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "I look for traces, hints and clues!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Hey, would you like to help me with that?",
+        "set_variable": "help_robin",
+        "outcomes": {
+          "yes": "ja",
+          "dontknow": "ja"
+        },
+        "default_outcome": "ja"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "ja": [
+            {
+              "type": "say",
+              "text": "Brilliant! That makes me very happy.",
+              "character": "robin"
+            },
+            {
+              "type": "animation",
+              "animation_name": "animations/Stand/Gestures/Explain_8"
+            }
+          ],
+          "nee": [
+            {
+              "type": "say",
+              "text": "Oh, what a shame! But for those of you who do want to join in...",
+              "character": "robin"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "Ep0_Scene_3_Question_Intro",
+    "type": "narrative",
+    "thread": "episode_0_tutorial",
+    "position": 3,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "en"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "This part is quite important, so keep your ears open!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_yesno",
+        "text": "Does anyone know how to ask a good question?",
+        "character": "robin",
+        "set_variable": "knows_question_concept",
+        "outcomes": {
+          "yes": "weet_het",
+          "no": "tip",
+          "dontknow": "tip"
+        },
+        "default_outcome": "tip"
+      },
+      {
+        "type": "branch",
+        "on": "outcome",
+        "cases": {
+          "weet_het": [
+            {
+              "type": "ask_open",
+              "text": "Great, can you tell me how to ask a good question then?",
+              "character": "robin",
+              "set_variable": "good_question_explanation",
+              "add_interest_from_answer": false,
+              "llm_followup": "You are Robin the Robot Detective. A child aged 8 to 12 has just explained how to ask a good question; the child's answer is below. React enthusiastically in 1 or 2 short sentences, in English, and name concretely what the child said well. If something is not quite right, be kind and say that you will give a tip in a moment. If the answer is empty or cannot be understood, briefly say that you will give a tip in a moment. Do not mention the question words who, what, where, why and how yourself yet: Robin explains those next. Do not use emojis."
+            },
+            {
+              "type": "say",
+              "text": "And I have a tip for you too!",
+              "character": "robin"
+            }
+          ],
+          "tip": [
+            {
+              "type": "say",
+              "text": "No problem, I will give you a tip.",
+              "character": "robin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "say",
+        "text": "A good question usually starts with ",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Who",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "What",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Where",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Why",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "How!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_open",
+        "text": "Let us try it right away! %user_kata%, tell me: what is your favourite colour?",
+        "set_variable": "user_favorite_color",
+        "llm_followup": "You are Robin the Robot Detective. The child answers the question what his or her favourite colour is. The child's answer: %user_favorite_color%. React with an enthusiastic, short reply of 1 or 2 sentences, in English. Do not use emojis.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Thank you for your answer!",
+        "character": "robin"
+      },
+      {
+        "type": "ask_open",
+        "text": "Now it is your turn, %user_teacher%! Do you have a good question for me about myself, robots or science?",
+        "set_variable": "teacher_question",
+        "llm_followup": "You are Robin the Robot Detective. The teacher asks this question about you, robots or science: %teacher_question%. Give short, funny feedback on how good the question is and answer it in 1 to 3 short sentences, in English. Do not use emojis.",
+        "character": "robin",
+        "rag_enabled": true,
+        "index_name": "episode_0_robin_docs_en"
+      }
+    ]
+  },
+  {
+    "id": "Ep0_Scene_4_Student_Practice",
+    "type": "narrative",
+    "thread": "episode_0_tutorial",
+    "position": 4,
+    "characters": {
+      "robin": {
+        "voice_settings": {
+          "voice_id": "f2yUVfK5jdm78zlpcZ8C",
+          "language": "en"
+        }
+      }
+    },
+    "moves": [
+      {
+        "type": "play",
+        "audio": "sounds/scene_overgang.wav"
+      },
+      {
+        "type": "say",
+        "text": "Super! Now let us do a practice round with the group.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "Everyone may ask me a question. I will call you one by one by your name!",
+        "character": "robin"
+      },
+      {
+        "type": "animation",
+        "animation_name": "animations/Stand/Gestures/Explain_1"
+      },
+      {
+        "type": "ask_open",
+        "text": "%user_trudy%, you may go first! What is your question for me?",
+        "set_variable": "student_q1",
+        "llm_followup": "You are Robin the Robot Detective. A child aged 8 to 12 asks you this question: %student_q1%. Answer the child's question. Give short, funny feedback on the question and answer in 1 to 3 short sentences, in English. Do not use emojis. Do not ask a follow-up question.",
+        "character": "robin",
+        "rag_enabled": true,
+        "index_name": "episode_0_robin_docs_en"
+      },
+      {
+        "type": "ask_open",
+        "text": "Well done! Now it is %user_eddy%'s turn. What is your question for me?",
+        "set_variable": "student_q2",
+        "llm_followup": "You are Robin the Robot Detective. A child aged 8 to 12 asks you this question: %student_q2%. Answer the child's question. Give short, funny feedback on the question and answer in 1 to 3 short sentences, in English. Do not use emojis. Do not ask a follow-up question.",
+        "character": "robin",
+        "rag_enabled": true,
+        "index_name": "episode_0_robin_docs_en"
+      },
+      {
+        "type": "ask_open",
+        "text": "Very good! %user_yoyo%, what is your question?",
+        "set_variable": "student_q3",
+        "llm_followup": "You are Robin the Robot Detective. A child aged 8 to 12 asks you this question: %student_q3%. Answer the child's question. Give short, funny feedback on the question and answer in 1 to 3 short sentences, in English. Do not use emojis. Do not ask a follow-up question.",
+        "character": "robin",
+        "rag_enabled": true,
+        "index_name": "episode_0_robin_docs_en"
+      },
+      {
+        "type": "ask_open",
+        "text": "I already find you all super interesting! %user_jennifer%, what would you like to ask me?",
+        "set_variable": "student_q4",
+        "llm_followup": "You are Robin the Robot Detective. A child aged 8 to 12 asks you this question: %student_q4%. Answer the child's question. Give short, funny feedback on the question and answer in 1 to 3 short sentences, in English. Do not use emojis. Do not ask a follow-up question.",
+        "character": "robin",
+        "rag_enabled": true,
+        "index_name": "episode_0_robin_docs_en"
+      },
+      {
+        "type": "ask_open",
+        "text": "Last round! %user_kata%, what is your question for me?",
+        "set_variable": "student_q5",
+        "llm_followup": "You are Robin the Robot Detective. A child aged 8 to 12 asks you this question: %student_q5%. Answer the child's question. Give short, funny feedback on the question and answer in 1 to 3 short sentences, in English. Do not use emojis. Do not ask a follow-up question.",
+        "character": "robin",
+        "rag_enabled": true,
+        "index_name": "episode_0_robin_docs_en"
+      },
+      {
+        "type": "say",
+        "text": "Super! You all did a great job.",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "I think we will make a great team, and I am looking forward to going on detective adventures with you!",
+        "character": "robin"
+      },
+      {
+        "type": "say",
+        "text": "It was really nice to meet you. Bye bye!!",
+        "character": "robin"
+      },
+      {
+        "type": "animation",
+        "animation_name": "animations/Stand/Gestures/Explain_1"
+      }
+    ]
+  }
+]

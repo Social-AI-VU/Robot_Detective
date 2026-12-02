@@ -715,12 +715,20 @@
       {
         "type": "say",
         "character": "robin",
-        "text": "Overleg nu samen: welke clues hebben jullie van Trudy gehoord, en hoe voelde je je tijdens het gesprek?"
+        "text": "Tip: begin eens bij iemand die nog niet aan het woord is geweest.",
+        "discussion_tip": true
       },
       {
         "type": "say",
         "character": "robin",
-        "text": "%user_notulist_1% en %user_notulist_2%, jullie schrijven het meteen op in het werkblad. Jullie krijgen twee minuten."
+        "text": "Overleg nu samen: welke clues hebben jullie van Trudy gehoord, en hoe voelde je je tijdens het gesprek?",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
+        "text": "%user_notulist_1% en %user_notulist_2%, jullie schrijven het meteen op in het werkblad. Jullie krijgen twee minuten.",
+        "discussion_tip": true
       },
       {
         "type": "animation",
@@ -1267,6 +1275,12 @@
       {
         "type": "say",
         "character": "robin",
+        "text": "Een goede detective luistert naar het hele team. Laat iedereen zijn gedachten delen!",
+        "discussion_tip": true
+      },
+      {
+        "type": "say",
+        "character": "robin",
         "text": "Overleg nu samen: welke clues hebben jullie van Shukri gehoord, en hoe voelde je je tijdens het gesprek?"
       },
       {
@@ -1599,18 +1613,18 @@
     "moves": [
       {
         "type": "say",
-        "text": "Heel erg bedankt, Stoep Tegel! Goed volgehouden, %user_s_tegel%!",
+        "text": "Heel erg bedankt, Stoep Tegel! Goed volgehouden, %user_s_tegel%! Vergeet niet om iedereen aan het woord te laten. Samen weten jullie meer!",
         "character": "robin"
       },
       {
         "type": "say",
-        "text": "Overleg nu samen: welke clues hebben jullie van Stoep Tegel gehoord, en hoe voelde je je tijdens het gesprek?",
-        "character": "robin"
+        "character": "robin",
+        "text": "Overleg nu samen: welke clues hebben jullie van Stoep Tegel gehoord, en hoe voelde je je tijdens het gesprek?"
       },
       {
         "type": "say",
-        "text": "%user_notulist_1% en %user_notulist_2%, jullie schrijven het meteen op in het werkblad. Jullie krijgen twee minuten.",
-        "character": "robin"
+        "character": "robin",
+        "text": "%user_notulist_1% en %user_notulist_2%, jullie schrijven het meteen op in het werkblad. Jullie krijgen twee minuten."
       },
       {
         "type": "animation",
